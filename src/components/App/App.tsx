@@ -36,7 +36,11 @@ export default function App() {
   });
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("daywell-theme", theme);
+    try {
+      localStorage.setItem("daywell-theme", theme);
+    } catch (error) {
+      console.warn("Could not save appearance preference.", error);
+    }
   }, [theme]);
   const [appointments, setAppointments] = useState<Appointment[]>(initial),
     [selected, setSelected] = useState<Appointment | null>(null),
@@ -74,6 +78,7 @@ export default function App() {
     const a = {
       ...form,
       id: Date.now(),
+      name: form.name.trim(),
       person: Number(form.person),
       start,
       duration: appointmentDuration,
@@ -81,6 +86,8 @@ export default function App() {
     };
     setAppointments([...appointments, a]);
     setModal(false);
+    setFilter("All team members");
+    setSearch("");
     setForm({ ...form, name: "", start: String(start) });
     const appointmentDate = new Date(`${form.date}T12:00:00`);
     const monday = new Date(appointmentDate);
@@ -98,6 +105,7 @@ export default function App() {
             <div>
               <h1>Weekly schedule</h1>
               <Overview weekAppointments={weekAppointments} />
+              <p className={styles["demo-note"]}>Demo only. Do not enter real patient information.</p>
             </div>
             <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label="New appointment" onClick={() => {
               if (!isFutureWorkingDay(form.date)) {

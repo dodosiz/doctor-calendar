@@ -264,9 +264,6 @@
   .search, .select-wrap {
     width: 100%;
   }
-  .calendar-footer span:last-child {
-    display: none;
-  }
 }
 @media (max-width: 650px) {
   .date-controls { width: 100%; gap: 5px; }

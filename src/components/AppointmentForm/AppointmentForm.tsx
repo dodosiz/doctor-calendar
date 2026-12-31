@@ -1,4 +1,6 @@
 import {
+  useLayoutEffect,
+  useRef,
   useState,
   type FormEvent,
 } from "react";
@@ -36,6 +38,10 @@ export default function AppointmentForm({
   appointments,
   add,
 }: AppointmentFormProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    dialog.current?.showModal();
+  }, []);
   const [month, setMonth] = useState(() => {
     const selected = new Date(`${form.date}T12:00:00`);
     return new Date(selected.getFullYear(), selected.getMonth(), 1);
@@ -67,7 +73,14 @@ export default function AppointmentForm({
   }
 
   return (
-      <div className={styles.overlay} onClick={() => setModal(false)}>
+      <dialog ref={dialog} className={styles["form-dialog"]} aria-labelledby="new-appointment-title"
+        onCancel={() => setModal(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setModal(false);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setModal(false);
+        }}>
         <form
           className={styles.dialog}
           onClick={(e) => e.stopPropagation()}
@@ -82,7 +95,7 @@ export default function AppointmentForm({
             <X />
           </button>
           <div className={sharedStyles.eyebrow}>MAKE SOME SPACE</div>
-          <h2>New appointment</h2>
+          <h2 id="new-appointment-title">New appointment</h2>
           <p className={styles["modal-sub"]}>
             Add an appointment to your team's calendar.
           </p>
@@ -90,6 +103,8 @@ export default function AppointmentForm({
             Client name
             <input
               required
+              pattern=".*\S.*"
+              title="Enter a client name."
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Enter client name"
@@ -187,6 +202,6 @@ export default function AppointmentForm({
             Changes are temporary and reset when you refresh.
           </p>
         </form>
-      </div>
+      </dialog>
   );
 }
