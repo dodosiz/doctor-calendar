@@ -2,22 +2,17 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   CalendarDays,
-  LayoutDashboard,
   Users,
   BriefcaseBusiness,
-  Settings,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Plus,
   Search,
-  Bell,
-  HelpCircle,
   SlidersHorizontal,
   Clock3,
   MapPin,
   X,
-  Menu,
   Check,
 } from "lucide-react";
 import "./style.css";
@@ -193,7 +188,6 @@ function App() {
     [filter, setFilter] = useState("All team members"),
     [week, setWeek] = useState(0),
     [modal, setModal] = useState(false),
-    [menu, setMenu] = useState(false),
     [search, setSearch] = useState("");
   const [form, setForm] = useState({
     name: "",
@@ -234,67 +228,8 @@ function App() {
   }
   return (
     <div className="app">
-      <aside className={menu ? "sidebar open" : "sidebar"}>
-        <div className="brand">
-          <div className="brand-icon">
-            <Plus size={19} />
-          </div>
-          <span>
-            daywell<span className="brand-dot">.</span>
-          </span>
-        </div>
-        <div className="workspace">
-          <div className="workspace-icon">W</div>
-          <div>
-            <strong>Wellspace Clinic</strong>
-            <small>Workspace</small>
-          </div>
-          <ChevronDown size={16} />
-        </div>
-        <div className="nav-label">WORKSPACE</div>
-        <nav>
-          <button>
-            <LayoutDashboard /> Overview
-          </button>
-          <button className="active">
-            <CalendarDays /> Calendar <span className="active-dot" />
-          </button>
-          <button>
-            <Users /> Clients
-          </button>
-          <button>
-            <BriefcaseBusiness /> Services
-          </button>
-          <button>
-            <Users /> Team
-          </button>
-        </nav>
-        <div className="sidebar-bottom">
-          <button>
-            <Settings /> Settings
-          </button>
-          <button>
-            <HelpCircle /> Help & support
-          </button>
-          <div className="profile">
-            <div className="avatar profile-avatar">AM</div>
-            <div>
-              <strong>Alex Morgan</strong>
-              <small>Practice admin</small>
-            </div>
-            <ChevronDown size={16} />
-          </div>
-        </div>
-      </aside>
       <main>
         <header className="topbar">
-          <button
-            className="icon-button mobile-menu"
-            onClick={() => setMenu(!menu)}
-            aria-label="Toggle navigation"
-          >
-            <Menu />
-          </button>
           <div className="breadcrumb">
             Workspace <span>/</span> <strong>Calendar</strong>
           </div>
@@ -307,16 +242,7 @@ function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <kbd>? K</kbd>
             </label>
-            <button
-              className="icon-button notification"
-              aria-label="Notifications"
-            >
-              <Bell size={19} />
-              <i />
-            </button>
-            <div className="avatar top-avatar">AM</div>
           </div>
         </header>
         <div className="content">
@@ -391,9 +317,6 @@ function App() {
                   </select>
                   <ChevronDown size={14} />
                 </label>
-                <button className="view-button">
-                  Week <ChevronDown size={14} />
-                </button>
               </div>
             </div>
             <div className="calendar-scroll">
