@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   CalendarDays,
@@ -14,6 +14,7 @@ import {
   MapPin,
   X,
   Check,
+  Settings,
 } from "lucide-react";
 import "./style.css";
 
@@ -183,6 +184,23 @@ const initial = seedAppointments.map(({ day, ...appointment }) => ({
 const formatTime = (n) =>
   `${Math.floor(n) % 12 || 12}:${n % 1 ? "30" : "00"} ${n < 12 ? "AM" : "PM"}`;
 function App() {
+  const settingsDialog = useRef(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem("daywell-theme");
+      return ["light", "dark", "auto"].includes(saved) ? saved : "auto";
+    } catch {
+      return "auto";
+    }
+  });
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("daywell-theme", theme);
+    } catch {
+      // Theme selection still works when browser storage is unavailable.
+    }
+  }, [theme]);
   const [appointments, setAppointments] = useState(initial),
     [selected, setSelected] = useState(null),
     [filter, setFilter] = useState("All team members"),
@@ -234,6 +252,9 @@ function App() {
             Workspace <span>/</span> <strong>Calendar</strong>
           </div>
           <div className="top-actions">
+            <button className="secondary settings-button" onClick={() => settingsDialog.current.showModal()}>
+              <Settings size={18} /> Settings
+            </button>
             <label className="search">
               <Search size={16} />
               <input
@@ -384,6 +405,21 @@ function App() {
           </div>
         </div>
       </main>
+      <dialog ref={settingsDialog} className="dialog settings-dialog" aria-labelledby="settings-title">
+        <button className="close" aria-label="Close settings" onClick={() => settingsDialog.current.close()}><X /></button>
+        <h2 id="settings-title">Settings</h2>
+        <fieldset className="theme-options">
+          <legend>Appearance</legend>
+          {[["auto", "Auto", "Follow your system theme"], ["light", "Light", "A bright, clear workspace"], ["dark", "Dark", "A softer view in low light"]].map(([value, label, description]) => (
+            <label key={value}>
+              <input type="radio" name="theme" value={value} checked={theme === value} onChange={() => setTheme(value)} />
+              <span><strong>{label}</strong><small>{description}</small></span>
+            </label>
+          ))}
+        </fieldset>
+        <p className="mock-note">Your appearance preference is saved in this browser.</p>
+        <button className="primary full" onClick={() => settingsDialog.current.close()}>Done</button>
+      </dialog>
       {selected && (
         <div className="overlay" onClick={() => setSelected(null)}>
           <div className="dialog detail" onClick={(e) => e.stopPropagation()}>

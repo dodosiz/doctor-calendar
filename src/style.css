@@ -871,3 +871,56 @@ button, .today, .select-wrap, .view-button, .secondary { min-height: 44px; }
   .heading .primary { min-height: 44px; }
   .overview strong { font-size: 14px; }
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111b18;
+  --surface: #1b2923;
+  --text: #edf5f0;
+  --text-muted: #bbcfc3;
+  --border: #435b4e;
+  --grid-line: #354a3e;
+  --control-border: #8ca99a;
+  --accent: #286b59;
+  --accent-hover: #337c68;
+  --focus: #8bc7ff;
+  --green-bg: #263f32;
+  --green-text: #d3efde;
+  --purple-bg: #383049;
+  --purple-text: #e7dcff;
+  --peach-bg: #493529;
+  --peach-text: #ffe4cd;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+  color-scheme: dark;
+  --page: #111b18;
+  --surface: #1b2923;
+  --text: #edf5f0;
+  --text-muted: #bbcfc3;
+  --border: #435b4e;
+  --grid-line: #354a3e;
+  --control-border: #8ca99a;
+  --accent: #286b59;
+  --accent-hover: #337c68;
+  --focus: #8bc7ff;
+  --green-bg: #263f32;
+  --green-text: #d3efde;
+  --purple-bg: #383049;
+  --purple-text: #e7dcff;
+  --peach-bg: #493529;
+  --peach-text: #ffe4cd;
+  }
+}
+.settings-button { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.settings-dialog { border: 1px solid var(--border); color: var(--text); }
+.settings-dialog::backdrop { background: #08160fb3; }
+.dialog input::placeholder { color: var(--text-muted); opacity: 1; }
+.theme-options { border: 0; padding: 0; margin: 24px 0; }
+.theme-options legend { font-weight: 700; }
+.theme-options label { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--control-border); border-radius: 8px; cursor: pointer; }
+.theme-options label:has(input:checked) { background: var(--green-bg); outline: 2px solid var(--control-border); }
+.theme-options input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+.theme-options strong { display: block; font-size: 16px; color: var(--text); }
+.theme-options small { display: block; margin-top: 5px; font-size: 14px; font-weight: 400; }
+@media (max-width: 650px) { .top-actions { flex-wrap: wrap; } .top-actions .search { flex: 1; min-width: 200px; } }
