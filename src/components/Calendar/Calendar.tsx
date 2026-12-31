@@ -95,7 +95,7 @@ export default function Calendar({
       <div className={styles["calendar-scroll"]}>
         <div className={styles.calendar} style={{ minWidth: `${66 + dayWidths.reduce((sum, width) => sum + width, 0)}px` }}>
           <div className={styles["calendar-head"]} style={{ gridTemplateColumns: `66px ${dayColumns}` }}>
-            <div className={styles.timezone}>GMT-4</div>
+            <div className={styles.time}></div>
             {dates.map((d, i) => (
               <div
                 className={`${styles["day-head"]} ${dateKey(d) === dateKey(new Date()) ? styles.current : ""}`}
@@ -150,7 +150,6 @@ export default function Calendar({
         <span>
           <i /> Showing {visible.length} appointment{visible.length === 1 ? "" : "s"}
         </span>
-        <span>GMT-4</span>
       </div>
     </section>
   );
