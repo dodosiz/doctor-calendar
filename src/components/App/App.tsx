@@ -80,11 +80,7 @@ export default function App() {
   return (
     <div className={styles.app}>
       <main>
-        <Topbar
-          settingsDialog={settingsDialog}
-          search={search}
-          setSearch={setSearch}
-        />
+        <Topbar settingsDialog={settingsDialog} />
         <div className={styles.content}>
           <div className={styles.heading}>
             <div>
@@ -103,6 +99,8 @@ export default function App() {
             setWeek={setWeek}
             filter={filter}
             setFilter={setFilter}
+            search={search}
+            setSearch={setSearch}
             dates={dates}
             visible={visible}
             setSelected={setSelected}

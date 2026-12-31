@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import styles from "./Calendar.module.css";
-import { ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import {
   dateKey,
   formatTime,
@@ -16,6 +16,8 @@ type CalendarProps = {
   setWeek: Dispatch<SetStateAction<number>>;
   filter: string;
   setFilter: Dispatch<SetStateAction<string>>;
+  search: string;
+  setSearch: Dispatch<SetStateAction<string>>;
   dates: Date[];
   visible: Appointment[];
   setSelected: Dispatch<SetStateAction<Appointment | null>>;
@@ -27,6 +29,8 @@ export default function Calendar({
   setWeek,
   filter,
   setFilter,
+  search,
+  setSearch,
   dates,
   visible,
   setSelected,
@@ -63,10 +67,19 @@ export default function Calendar({
           </button>
         </div>
         <div className={styles["calendar-actions"]}>
+          <label className={styles.search}>
+            <Search size={16} aria-hidden="true" />
+            <input
+              aria-label="Search appointments"
+              placeholder="Search appointments"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </label>
           <label className={styles["select-wrap"]}>
-            <SlidersHorizontal size={15} />
+            <SlidersHorizontal size={16} aria-hidden="true" />
             <select
-              aria-label="Filter by professional"
+              aria-label="Filter by team member"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             >
@@ -75,7 +88,7 @@ export default function Calendar({
                 <option key={t.name}>{t.name}</option>
               ))}
             </select>
-            <ChevronDown size={14} />
+            <ChevronDown size={16} aria-hidden="true" />
           </label>
         </div>
       </div>

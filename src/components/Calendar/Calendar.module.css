@@ -54,7 +54,7 @@
 .arrows svg {
   width: 15px;
 }
-.today, .select-wrap {
+.today {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
@@ -64,18 +64,59 @@
   font-size: 13px;
   font-weight: 600;
 }
-.select-wrap {
+.search, .select-wrap {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-muted);
+}
+.search {
+  width: 260px;
+}
+.search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+.search input::placeholder {
+  color: var(--text-muted);
+}
+.search:focus-within, .select-wrap:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.select-wrap {
+  position: relative;
+  min-width: 205px;
+}
+.select-wrap svg {
+  flex-shrink: 0;
+  pointer-events: none;
 }
 .select-wrap select {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--text);
   appearance: none;
   outline: 0;
-  font-size: 13px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.select-wrap select option {
+  background: var(--surface);
+  color: var(--text);
 }
 .calendar-scroll {
   overflow: auto;
@@ -251,7 +292,7 @@
     flex-direction: column;
   }
   .calendar-actions {
-    align-self: flex-end;
+    width: 100%;
   }
 }
 @media (max-width: 650px) {
@@ -263,7 +304,11 @@
     margin-right: 0;
   }
   .calendar-actions {
-    align-self: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search, .select-wrap {
+    width: 100%;
   }
   .calendar-footer span:last-child {
     display: none;
@@ -276,8 +321,7 @@
 .appointment { padding: 8px; gap: 3px; }
 .appointment strong { font-size: 15px; line-height: 20px; }
 .appointment-time, .appointment-person { font-size: 13px; }
-.today, .select-wrap { min-height: 44px; }
+.today { min-height: 44px; }
 .arrows button { width: 44px; height: 44px; }
-.select-wrap, .today { height: 44px; border-color: var(--control-border); }
-.select-wrap select { min-height: 40px; font-size: 14px; }
+.today { height: 44px; border-color: var(--control-border); }
 .calendar-toolbar, .date-controls { flex-wrap: wrap; }
