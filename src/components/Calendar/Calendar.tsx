@@ -98,7 +98,7 @@ export default function Calendar({
             <div className={styles.timezone}>GMT-4</div>
             {dates.map((d, i) => (
               <div
-                className={`${styles["day-head"]} ${week === 0 && i === 2 ? styles.current : ""}`}
+                className={`${styles["day-head"]} ${dateKey(d) === dateKey(new Date()) ? styles.current : ""}`}
                 key={i}
               >
                 <span>{weekdays[i]}</span>

@@ -4,6 +4,7 @@ import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
 import {
   dateKey,
+  demoWeekStart,
   initial,
   team,
   weekdays,
@@ -47,8 +48,13 @@ export default function App() {
     day: "0",
     start: "9",
   });
-  const start = new Date(2026, 5, 8 + week * 7);
-  const dates = weekdays.map((_, i) => new Date(2026, 5, 8 + week * 7 + i));
+  const start = new Date(demoWeekStart);
+  start.setDate(start.getDate() + week * 7);
+  const dates = weekdays.map((_, i) => {
+    const date = new Date(start);
+    date.setDate(date.getDate() + i);
+    return date;
+  });
   const end = dates[4];
   const endMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear() ? "" : `${end.toLocaleDateString("en-US", { month: "short" })} `;
   const startYear = start.getFullYear() === end.getFullYear() ? "" : `, ${start.getFullYear()}`;

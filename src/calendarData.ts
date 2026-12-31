@@ -188,9 +188,13 @@ const seedAppointments: SeedAppointment[] = [
 ];
 export const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 export const dateKey = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const nextMonday = new Date();
+nextMonday.setHours(0, 0, 0, 0);
+nextMonday.setDate(nextMonday.getDate() + ((8 - nextMonday.getDay()) % 7));
+export const demoWeekStart = nextMonday;
 export const initial: Appointment[] = seedAppointments.map(({ day, ...appointment }) => ({
   ...appointment,
-  date: dateKey(new Date(2026, 5, 8 + day)),
+  date: dateKey(new Date(demoWeekStart.getFullYear(), demoWeekStart.getMonth(), demoWeekStart.getDate() + day)),
 }));
 export const formatTime = (n: number): string =>
   `${Math.floor(n) % 12 || 12}:${n % 1 ? "30" : "00"} ${n < 12 ? "AM" : "PM"}`;
