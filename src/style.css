@@ -526,16 +526,24 @@ main {
   border-radius: 4px;
   background: #edf6f1;
   text-align: left;
-  padding: 7px 8px;
+  padding: 4px 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  line-height: 12px;
   color: #76968a;
   font-size: 10px;
 }
 .appointment:hover {
   filter: brightness(0.97);
+}
+.appointment > span,
+.appointment strong {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .appointment strong {
   color: #456b5c;

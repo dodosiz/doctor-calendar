@@ -199,7 +199,10 @@ function App() {
   });
   const start = new Date(2026, 5, 8 + week * 7);
   const dates = weekdays.map((_, i) => new Date(2026, 5, 8 + week * 7 + i));
-  const range = `${start.toLocaleDateString("en-US", { month: "long" })} ${start.getDate()} � ${dates[4].toLocaleDateString("en-US", { month: start.getMonth() === dates[4].getMonth() ? undefined : "short", day: "numeric", year: "numeric" })}`;
+  const end = dates[4];
+  const endMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear() ? "" : `${end.toLocaleDateString("en-US", { month: "short" })} `;
+  const startYear = start.getFullYear() === end.getFullYear() ? "" : `, ${start.getFullYear()}`;
+  const range = `${start.toLocaleDateString("en-US", { month: "long" })} ${start.getDate()}${startYear} – ${endMonth}${end.getDate()}, ${end.getFullYear()}`;
   const visible = appointments.filter(
     (a) =>
       (filter === "All team members" || team[a.person].name === filter) &&
@@ -421,7 +424,7 @@ function App() {
                               }}
                             >
                               <span className="appointment-time">
-                                {formatTime(a.start)} �{" "}
+                                {formatTime(a.start)} –{" "}
                                 {formatTime(a.start + a.duration)}
                               </span>
                               <strong>{a.name}</strong>
@@ -482,7 +485,7 @@ function App() {
                     month: "long",
                     day: "numeric",
                   })}
-                  , {formatTime(selected.start)} �{" "}
+                  , {formatTime(selected.start)} –{" "}
                   {formatTime(selected.start + selected.duration)}
                 </span>
               </p>
