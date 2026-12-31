@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
+import { useLayoutEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { BriefcaseBusiness, CalendarDays, Check, MapPin, Users, X } from "lucide-react";
@@ -17,10 +17,23 @@ export default function AppointmentDetails({
   selected,
   setSelected,
 }: AppointmentDetailsProps) {
+  const panel = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    if (selected) panel.current?.showModal();
+  }, [selected]);
+
   return (
     selected && (
-      <div className={styles.overlay} onClick={() => setSelected(null)}>
-        <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
+      <dialog
+        ref={panel}
+        className={`${styles.dialog} ${styles.panel}`}
+        aria-labelledby="appointment-name"
+        onCancel={() => setSelected(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setSelected(null);
+        }}
+      >
+        <div className={styles.panelContent}>
           <button
             className={styles.close}
             onClick={() => setSelected(null)}
@@ -29,7 +42,7 @@ export default function AppointmentDetails({
             <X />
           </button>
           <div className={sharedStyles.eyebrow}>APPOINTMENT DETAILS</div>
-          <h2>{selected.name}</h2>
+          <h2 id="appointment-name">{selected.name}</h2>
           <span className={styles.confirmed}>
             <Check size={14} /> {selected.status}
           </span>
@@ -75,7 +88,7 @@ export default function AppointmentDetails({
             Close details
           </button>
         </div>
-      </div>
+      </dialog>
     )
   );
 }

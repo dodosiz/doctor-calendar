@@ -6,9 +6,9 @@
 }
 .primary {
   border: 0;
-  border-radius: 7px;
+  border-radius: 10px;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 11px 15px;
   display: inline-flex;
   align-items: center;
@@ -26,11 +26,9 @@
   background: var(--surface);
   color: var(--text-muted);
   border-radius: 6px;
-  height: 31px;
+  height: 44px;
   padding: 0 11px;
   font-size: 13px;
   font-weight: 600;
 }
-.primary { color: #fff; }
-.secondary { min-height: 44px; }
-.secondary { height: 44px; border-color: var(--control-border); }
+.secondary:hover { background: var(--page); }

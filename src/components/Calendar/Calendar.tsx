@@ -39,7 +39,7 @@ export default function Calendar({
     layoutAppointments(visible.filter((appointment) => appointment.date === dateKey(date))),
   );
   const dayWidths = days.map((appointments) =>
-    Math.max(210, ...appointments.map(({ columns }) => columns * 160)),
+    Math.max(180, ...appointments.map(({ columns }) => columns * 160)),
   );
   const dayColumns = dayWidths.map((width) => `minmax(${width}px, 1fr)`).join(" ");
 
@@ -98,7 +98,7 @@ export default function Calendar({
             <div className={styles.timezone}>GMT-4</div>
             {dates.map((d, i) => (
               <div
-                className={`${styles["day-head"]} ${i === 2 ? styles.current : ""}`}
+                className={`${styles["day-head"]} ${week === 0 && i === 2 ? styles.current : ""}`}
                 key={i}
               >
                 <span>{weekdays[i]}</span>
@@ -122,20 +122,20 @@ export default function Calendar({
                         className={`${styles.appointment} ${styles["person-" + a.person] || ""}`}
                         title={`${a.name} · ${a.service} · ${team[a.person].name} · ${formatTime(a.start)} – ${formatTime(a.start + a.duration)}`}
                         style={{
-                          top: `${(a.start - 8) * 112}px`,
-                          height: `${a.duration * 112 - 5}px`,
+                          top: `calc(${a.start - 8} * var(--hour) + 2px)`,
+                          height: `calc(${a.duration} * var(--hour) - 4px)`,
                           left: `calc(5px + (100% - 10px) * ${column} / ${columns})`,
                           width: `calc((100% - 10px) / ${columns} - ${columns > 1 ? 4 : 0}px)`,
                         }}
                       >
+                        <strong>{a.name}</strong>
                         <span className={styles["appointment-time"]}>
                           {formatTime(a.start)} –{" "}
                           {formatTime(a.start + a.duration)}
                         </span>
-                        <strong>{a.name}</strong>
                         <span>{a.service}</span>
                         <span className={styles["appointment-person"]}>
-                          <i />
+                          <i aria-hidden="true">{team[a.person].initials}</i>
                           {team[a.person].name}
                         </span>
                       </button>
@@ -148,9 +148,9 @@ export default function Calendar({
       </div>
       <div className={styles["calendar-footer"]}>
         <span>
-          <i /> Showing {visible.length} appointments
+          <i /> Showing {visible.length} appointment{visible.length === 1 ? "" : "s"}
         </span>
-        <span>Times shown in your local timezone</span>
+        <span>GMT-4</span>
       </div>
     </section>
   );

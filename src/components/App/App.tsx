@@ -84,15 +84,13 @@ export default function App() {
         <div className={styles.content}>
           <div className={styles.heading}>
             <div>
-              <div className={sharedStyles.eyebrow}>YOUR SCHEDULE</div>
-              <h1>Calendar</h1>
-              <p>A little more organized, a lot more time for care.</p>
+              <h1>Weekly schedule</h1>
+              <Overview weekAppointments={weekAppointments} />
             </div>
-            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} onClick={() => setModal(true)}>
-              <Plus size={17} /> New appointment
+            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label="New appointment" onClick={() => setModal(true)}>
+              <Plus size={17} /> New <span>appointment</span>
             </button>
           </div>
-          <Overview weekAppointments={weekAppointments} />
           <Calendar
             range={range}
             week={week}
@@ -105,9 +103,6 @@ export default function App() {
             visible={visible}
             setSelected={setSelected}
           />
-          <div className={styles.footnote}>
-            Made for more meaningful days <span>?</span>
-          </div>
         </div>
       </main>
       <SettingsDialog
