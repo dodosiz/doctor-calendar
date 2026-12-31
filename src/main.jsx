@@ -27,7 +27,7 @@ const team = [
   { name: "Dr. James Wilson", initials: "JW", color: "#e7e4f1" },
   { name: "Maya Patel", initials: "MP", color: "#f3e7dd" },
 ];
-const initial = [
+const seedAppointments = [
   {
     id: 1,
     day: 0,
@@ -180,6 +180,11 @@ const initial = [
   },
 ];
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const initial = seedAppointments.map(({ day, ...appointment }) => ({
+  ...appointment,
+  date: dateKey(new Date(2026, 5, 8 + day)),
+}));
 const formatTime = (n) =>
   `${Math.floor(n) % 12 || 12}:${n % 1 ? "30" : "00"} ${n < 12 ? "AM" : "PM"}`;
 function App() {
@@ -203,7 +208,8 @@ function App() {
   const endMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear() ? "" : `${end.toLocaleDateString("en-US", { month: "short" })} `;
   const startYear = start.getFullYear() === end.getFullYear() ? "" : `, ${start.getFullYear()}`;
   const range = `${start.toLocaleDateString("en-US", { month: "long" })} ${start.getDate()}${startYear} – ${endMonth}${end.getDate()}, ${end.getFullYear()}`;
-  const visible = appointments.filter(
+  const weekAppointments = appointments.filter((a) => dates.some((date) => dateKey(date) === a.date));
+  const visible = weekAppointments.filter(
     (a) =>
       (filter === "All team members" || team[a.person].name === filter) &&
       `${a.name} ${a.service} ${team[a.person].name}`
@@ -216,7 +222,7 @@ function App() {
       ...form,
       id: Date.now(),
       person: Number(form.person),
-      day: Number(form.day),
+      date: dateKey(dates[Number(form.day)]),
       start: Number(form.start),
       duration: 1,
       status: "Confirmed",
@@ -330,7 +336,7 @@ function App() {
               </span>
               <div>
                 <small>THIS WEEK</small>
-                <strong>{appointments.length} appointments</strong>
+                <strong>{weekAppointments.length} appointments</strong>
               </div>
             </div>
             <div className="overview-divider" />
@@ -412,7 +418,7 @@ function App() {
                     {weekdays.map((day, i) => (
                       <div className="day-column" key={day}>
                         {visible
-                          .filter((a) => a.day === i)
+                          .filter((a) => a.date === dateKey(dates[i]))
                           .map((a) => (
                             <button
                               key={a.id}
@@ -480,7 +486,7 @@ function App() {
                 <CalendarDays />{" "}
                 <span>
                   <small>DATE & TIME</small>
-                  {dates[selected.day].toLocaleDateString("en-US", {
+                  {new Date(`${selected.date}T12:00:00`).toLocaleDateString("en-US", {
                     weekday: "long",
                     month: "long",
                     day: "numeric",
