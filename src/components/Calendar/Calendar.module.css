@@ -2,7 +2,7 @@
   display: inline-block;
   width: 7px;
   height: 7px;
-  background: #94c5ad;
+  background: var(--status-dot);
   border-radius: 50%;
   margin-right: 6px;
 }
@@ -219,7 +219,7 @@
   right: 5px;
   width: calc(100% - 10px);
   border: 0;
-  border-left: 3px solid #79ad9d;
+  border-left: 3px solid var(--appointment-border);
   border-radius: 4px;
   background: var(--green-bg);
   text-align: left;
@@ -263,7 +263,7 @@
 }
 .appointment-person i {
   display: inline-block;
-  background: #8eb6a6;
+  background: var(--appointment-dot);
   width: 5px;
   height: 5px;
   border-radius: 50%;

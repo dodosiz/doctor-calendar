@@ -25,63 +25,78 @@ main {
 }
 :root {
   color-scheme: light;
-  --page: #f3f6f5;
+  --page: #f3f6fb;
   --surface: #ffffff;
-  --text: #203b32;
-  --text-muted: #4b6259;
-  --border: #c9d5cf;
-  --grid-line: #d7e0db;
-  --control-border: #71887d;
-  --accent: #286b59;
-  --accent-hover: #1d5143;
-  --focus: #155e9b;
-  --green-bg: #e4f1e9;
-  --green-text: #254f3d;
+  --text: #202e45;
+  --text-muted: #4c5f79;
+  --border: #cbd6e5;
+  --grid-line: #dce4ef;
+  --control-border: #71839b;
+  --accent: #405eae;
+  --accent-hover: #304b94;
+  --focus: #2457a5;
+  --green-bg: #e6effc;
+  --green-text: #27456e;
   --purple-bg: #ece9f8;
   --purple-text: #4e416e;
   --peach-bg: #faecdf;
   --peach-text: #71462b;
+  --status-dot: #729ad2;
+  --appointment-border: #7ba4dd;
+  --appointment-dot: #668ec5;
+  --overlay: #1b294780;
+  --backdrop: #101a2bb3;
 }
 body { color: var(--text); font-size: 16px; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 button { min-height: 44px; }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #111b18;
-  --surface: #1b2923;
-  --text: #edf5f0;
-  --text-muted: #bbcfc3;
-  --border: #435b4e;
-  --grid-line: #354a3e;
-  --control-border: #8ca99a;
-  --accent: #286b59;
-  --accent-hover: #337c68;
-  --focus: #8bc7ff;
-  --green-bg: #263f32;
-  --green-text: #d3efde;
-  --purple-bg: #383049;
-  --purple-text: #e7dcff;
-  --peach-bg: #493529;
-  --peach-text: #ffe4cd;
+  --page: #111722;
+  --surface: #1c2533;
+  --text: #edf2fa;
+  --text-muted: #b8c5d8;
+  --border: #44536a;
+  --grid-line: #334154;
+  --control-border: #8c9db5;
+  --accent: #405eae;
+  --accent-hover: #4a69bc;
+  --focus: #91c4ff;
+  --green-bg: #263d5a;
+  --green-text: #d6e8ff;
+  --purple-bg: #38334e;
+  --purple-text: #e7dfff;
+  --peach-bg: #493a36;
+  --peach-text: #ffe3d4;
+  --status-dot: #8ab4ea;
+  --appointment-border: #82ade5;
+  --appointment-dot: #a4c8f4;
+  --overlay: #0b111dcc;
+  --backdrop: #0b111dcc;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
-  color-scheme: dark;
-  --page: #111b18;
-  --surface: #1b2923;
-  --text: #edf5f0;
-  --text-muted: #bbcfc3;
-  --border: #435b4e;
-  --grid-line: #354a3e;
-  --control-border: #8ca99a;
-  --accent: #286b59;
-  --accent-hover: #337c68;
-  --focus: #8bc7ff;
-  --green-bg: #263f32;
-  --green-text: #d3efde;
-  --purple-bg: #383049;
-  --purple-text: #e7dcff;
-  --peach-bg: #493529;
-  --peach-text: #ffe4cd;
+    color-scheme: dark;
+    --page: #111722;
+    --surface: #1c2533;
+    --text: #edf2fa;
+    --text-muted: #b8c5d8;
+    --border: #44536a;
+    --grid-line: #334154;
+    --control-border: #8c9db5;
+    --accent: #405eae;
+    --accent-hover: #4a69bc;
+    --focus: #91c4ff;
+    --green-bg: #263d5a;
+    --green-text: #d6e8ff;
+    --purple-bg: #38334e;
+    --purple-text: #e7dfff;
+    --peach-bg: #493a36;
+    --peach-text: #ffe3d4;
+    --status-dot: #8ab4ea;
+    --appointment-border: #82ade5;
+    --appointment-dot: #a4c8f4;
+    --overlay: #0b111dcc;
+    --backdrop: #0b111dcc;
   }
 }
