@@ -29,6 +29,24 @@ export type AppointmentFormValues = {
   start: string;
 };
 
+export const appointmentDuration = 1;
+
+export function availableAppointmentTimes(
+  appointments: Appointment[],
+  date: string,
+  person: number,
+): number[] {
+  const bookings = appointments.filter((appointment) =>
+    appointment.date === date && appointment.person === person,
+  );
+  return Array.from({ length: 16 }, (_, i) => 8 + i / 2).filter((start) =>
+    bookings.every((appointment) =>
+      start + appointmentDuration <= appointment.start ||
+      start >= appointment.start + appointment.duration,
+    ),
+  );
+}
+
 export const team: TeamMember[] = [
   { name: "Dr. Sarah Chen", initials: "SC", color: "#d9e8e4" },
   { name: "Dr. James Wilson", initials: "JW", color: "#e7e4f1" },

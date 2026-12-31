@@ -4,19 +4,20 @@ import {
 } from "react";
 import type {
   Dispatch,
-  FormEventHandler,
   SetStateAction,
 } from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import {
+  availableAppointmentTimes,
   dateKey,
   formatTime,
   isFutureWorkingDay,
   nextWorkingDay,
   team,
   weekdays,
+  type Appointment,
   type AppointmentFormValues,
 } from "../../calendarData";
 
@@ -24,13 +25,15 @@ type AppointmentFormProps = {
   setModal: Dispatch<SetStateAction<boolean>>;
   form: AppointmentFormValues;
   setForm: Dispatch<SetStateAction<AppointmentFormValues>>;
-  add: FormEventHandler<HTMLFormElement>;
+  appointments: Appointment[];
+  add: (start: number) => void;
 };
 
 export default function AppointmentForm({
   setModal,
   form,
   setForm,
+  appointments,
   add,
 }: AppointmentFormProps) {
   const [month, setMonth] = useState(() => {
@@ -44,14 +47,23 @@ export default function AppointmentForm({
   const canGoBack = month.getFullYear() > firstAllowed.getFullYear() ||
     (month.getFullYear() === firstAllowed.getFullYear() && month.getMonth() > firstAllowed.getMonth());
   const weeks = Math.ceil((firstDay + daysInMonth) / 7);
+  const person = Number(form.person);
+  const availableTimes = availableAppointmentTimes(appointments, form.date, person);
+  const selectedTime = availableTimes.includes(Number(form.start))
+    ? form.start
+    : availableTimes[0]?.toString() ?? "";
 
   function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     if (!isFutureWorkingDay(form.date)) {
-      event.preventDefault();
       setDateError("Choose a future weekday.");
       return;
     }
-    add(event);
+    if (!selectedTime) {
+      setDateError("Choose a day with an available time.");
+      return;
+    }
+    add(Number(selectedTime));
   }
 
   return (
@@ -131,9 +143,13 @@ export default function AppointmentForm({
                 if (day < 1 || day > daysInMonth) return <span key={index} />;
                 const date = new Date(month.getFullYear(), month.getMonth(), day);
                 const value = dateKey(date);
+                const isFuture = isFutureWorkingDay(value);
+                const isFullyBooked = isFuture && availableAppointmentTimes(appointments, value, person).length === 0;
+                const dateLabel = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
                 return (
-                  <button type="button" key={index} disabled={!isFutureWorkingDay(value)}
-                    aria-label={date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                  <button type="button" key={index} disabled={!isFuture || isFullyBooked}
+                    aria-label={isFullyBooked ? `${dateLabel}, no available times` : dateLabel}
+                    title={isFullyBooked ? "No available times" : undefined}
                     aria-pressed={form.date === value}
                     onClick={() => {
                       setForm({ ...form, date: value });
@@ -150,18 +166,21 @@ export default function AppointmentForm({
             <label>
               Time
               <select
-                value={form.start}
+                value={selectedTime}
+                disabled={!selectedTime}
                 onChange={(e) => setForm({ ...form, start: e.target.value })}
               >
-                {Array.from({ length: 16 }, (_, i) => (
-                  <option value={8 + i / 2} key={i}>
-                    {formatTime(8 + i / 2)}
+                {!selectedTime && <option value="">No available times</option>}
+                {availableTimes.map((start) => (
+                  <option value={start} key={start}>
+                    {formatTime(start)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
-          <button className={`${sharedStyles.primary} ${styles.full}`} type="submit">
+          {!selectedTime && <p role="status">No times available for this professional on the selected day. Choose another day or professional.</p>}
+          <button className={`${sharedStyles.primary} ${styles.full}`} type="submit" disabled={!selectedTime}>
             <Plus size={17} /> Create appointment
           </button>
           <p className={styles["mock-note"]}>

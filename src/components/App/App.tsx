@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./App.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
@@ -6,6 +6,7 @@ import {
   dateKey,
   demoWeekStart,
   initial,
+  appointmentDuration,
   isFutureWorkingDay,
   nextWorkingDay,
   team,
@@ -69,19 +70,18 @@ export default function App() {
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
-  function add(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function add(start: number) {
     const a = {
       ...form,
       id: Date.now(),
       person: Number(form.person),
-      start: Number(form.start),
-      duration: 1,
+      start,
+      duration: appointmentDuration,
       status: "Confirmed",
     };
     setAppointments([...appointments, a]);
     setModal(false);
-    setForm({ ...form, name: "" });
+    setForm({ ...form, name: "", start: String(start) });
     const appointmentDate = new Date(`${form.date}T12:00:00`);
     const monday = new Date(appointmentDate);
     monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
@@ -132,6 +132,7 @@ export default function App() {
         setModal={setModal}
         form={form}
         setForm={setForm}
+        appointments={appointments}
         add={add}
       />}
     </div>
