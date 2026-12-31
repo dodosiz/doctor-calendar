@@ -1,27 +1,29 @@
 import React from "react";
+import styles from "../../styles/Dialog.module.css";
+import sharedStyles from "../../styles/shared.module.css";
 import { Plus, X } from "lucide-react";
-import { formatTime, team } from "../calendarData";
+import { formatTime, team } from "../../calendarData";
 
 export default function AppointmentForm({ modal, setModal, form, setForm, dates, add }) {
   return (
     modal && (
-      <div className="overlay" onClick={() => setModal(false)}>
+      <div className={styles.overlay} onClick={() => setModal(false)}>
         <form
-          className="dialog"
+          className={styles.dialog}
           onClick={(e) => e.stopPropagation()}
           onSubmit={add}
         >
           <button
             type="button"
-            className="close"
+            className={styles.close}
             onClick={() => setModal(false)}
             aria-label="Close"
           >
             <X />
           </button>
-          <div className="eyebrow">MAKE SOME SPACE</div>
+          <div className={sharedStyles.eyebrow}>MAKE SOME SPACE</div>
           <h2>New appointment</h2>
-          <p className="modal-sub">
+          <p className={styles["modal-sub"]}>
             Add an appointment to your team's calendar.
           </p>
           <label>
@@ -57,7 +59,7 @@ export default function AppointmentForm({ modal, setModal, form, setForm, dates,
               ))}
             </select>
           </label>
-          <div className="form-row">
+          <div className={styles["form-row"]}>
             <label>
               Day
               <select
@@ -89,10 +91,10 @@ export default function AppointmentForm({ modal, setModal, form, setForm, dates,
               </select>
             </label>
           </div>
-          <button className="primary full" type="submit">
+          <button className={`${sharedStyles.primary} ${styles.full}`} type="submit">
             <Plus size={17} /> Create appointment
           </button>
-          <p className="mock-note">
+          <p className={styles["mock-note"]}>
             Changes are temporary and reset when you refresh.
           </p>
         </form>

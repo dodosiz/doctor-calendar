@@ -1,25 +1,27 @@
 import React from "react";
+import styles from "../../styles/Dialog.module.css";
+import sharedStyles from "../../styles/shared.module.css";
 import { BriefcaseBusiness, CalendarDays, Check, MapPin, Users, X } from "lucide-react";
-import { formatTime, team } from "../calendarData";
+import { formatTime, team } from "../../calendarData";
 
 export default function AppointmentDetails({ selected, setSelected }) {
   return (
     selected && (
-      <div className="overlay" onClick={() => setSelected(null)}>
-        <div className="dialog detail" onClick={(e) => e.stopPropagation()}>
+      <div className={styles.overlay} onClick={() => setSelected(null)}>
+        <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
           <button
-            className="close"
+            className={styles.close}
             onClick={() => setSelected(null)}
             aria-label="Close"
           >
             <X />
           </button>
-          <div className="eyebrow">APPOINTMENT DETAILS</div>
+          <div className={sharedStyles.eyebrow}>APPOINTMENT DETAILS</div>
           <h2>{selected.name}</h2>
-          <span className="confirmed">
+          <span className={styles.confirmed}>
             <Check size={14} /> {selected.status}
           </span>
-          <div className="detail-list">
+          <div className={styles["detail-list"]}>
             <p>
               <BriefcaseBusiness />{" "}
               <span>
@@ -55,7 +57,7 @@ export default function AppointmentDetails({ selected, setSelected }) {
             </p>
           </div>
           <button
-            className="secondary full"
+            className={`${sharedStyles.secondary} ${styles.full}`}
             onClick={() => setSelected(null)}
           >
             Close details

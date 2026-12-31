@@ -1,12 +1,14 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
+import styles from "./App.module.css";
+import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
-import { dateKey, initial, team, weekdays } from "./calendarData";
-import Topbar from "./components/Topbar";
-import Overview from "./components/Overview";
-import Calendar from "./components/Calendar";
-import SettingsDialog from "./components/SettingsDialog";
-import AppointmentDetails from "./components/AppointmentDetails";
-import AppointmentForm from "./components/AppointmentForm";
+import { dateKey, initial, team, weekdays } from "../../calendarData";
+import Topbar from "../Topbar/Topbar";
+import Overview from "../Overview/Overview";
+import Calendar from "../Calendar/Calendar";
+import SettingsDialog from "../SettingsDialog/SettingsDialog";
+import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
+import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 export default function App() {
   const settingsDialog = useRef(null);
@@ -66,17 +68,17 @@ export default function App() {
     setSelected(a);
   }
   return (
-    <div className="app">
+    <div className={styles.app}>
       <main>
         <Topbar settingsDialog={settingsDialog} search={search} setSearch={setSearch} />
-        <div className="content">
-          <div className="heading">
+        <div className={styles.content}>
+          <div className={styles.heading}>
             <div>
-              <div className="eyebrow">YOUR SCHEDULE</div>
+              <div className={sharedStyles.eyebrow}>YOUR SCHEDULE</div>
               <h1>Calendar</h1>
               <p>A little more organized, a lot more time for care.</p>
             </div>
-            <button className="primary" onClick={() => setModal(true)}>
+            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} onClick={() => setModal(true)}>
               <Plus size={17} /> New appointment
             </button>
           </div>
@@ -91,7 +93,7 @@ export default function App() {
             visible={visible}
             setSelected={setSelected}
           />
-          <div className="footnote">
+          <div className={styles.footnote}>
             Made for more meaningful days <span>?</span>
           </div>
         </div>

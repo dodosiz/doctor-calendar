@@ -1,17 +1,19 @@
 import React from "react";
+import styles from "./Topbar.module.css";
+import sharedStyles from "../../styles/shared.module.css";
 import { Search, Settings } from "lucide-react";
 
 export default function Topbar({ settingsDialog, search, setSearch }) {
   return (
-    <header className="topbar">
-      <div className="breadcrumb">
+    <header className={styles.topbar}>
+      <div className={styles.breadcrumb}>
         Workspace <span>/</span> <strong>Calendar</strong>
       </div>
-      <div className="top-actions">
-        <button className="secondary settings-button" onClick={() => settingsDialog.current.showModal()}>
+      <div className={styles["top-actions"]}>
+        <button className={`${sharedStyles.secondary} ${styles["settings-button"]}`} onClick={() => settingsDialog.current.showModal()}>
           <Settings size={18} /> Settings
         </button>
-        <label className="search">
+        <label className={styles.search}>
           <Search size={16} />
           <input
             aria-label="Search appointments"

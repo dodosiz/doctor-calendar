@@ -1,11 +1,12 @@
 import React from "react";
+import styles from "./Overview.module.css";
 import { CalendarDays, Users } from "lucide-react";
 
 export default function Overview({ weekAppointments }) {
   return (
-    <div className="overview">
+    <div className={styles.overview}>
       <div>
-        <span className="overview-icon">
+        <span className={styles["overview-icon"]}>
           <CalendarDays size={18} />
         </span>
         <div>
@@ -13,9 +14,9 @@ export default function Overview({ weekAppointments }) {
           <strong>{weekAppointments.length} appointments</strong>
         </div>
       </div>
-      <div className="overview-divider" />
+      <div className={styles["overview-divider"]} />
       <div>
-        <span className="overview-icon green">
+        <span className={`${styles["overview-icon"]} ${styles.green}`}>
           <Users size={18} />
         </span>
         <div>
@@ -23,8 +24,8 @@ export default function Overview({ weekAppointments }) {
           <strong>3 professionals</strong>
         </div>
       </div>
-      <div className="overview-note">
-        <span className="status-dot" /> Your schedule is looking good
+      <div className={styles["overview-note"]}>
+        <span className={styles["status-dot"]} /> Your schedule is looking good
       </div>
     </div>
   );

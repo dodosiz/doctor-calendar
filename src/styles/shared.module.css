@@ -1,0 +1,36 @@
+.eyebrow {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.35px;
+}
+.primary {
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: white;
+  padding: 11px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 3px 6px #477f701c;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+.secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 6px;
+  height: 31px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.primary { color: #fff; }
+.secondary { min-height: 44px; }
+.secondary { height: 44px; border-color: var(--control-border); }

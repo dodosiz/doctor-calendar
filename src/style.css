@@ -1,9 +1,87 @@
-@import "./styles/base.css";
-@import "./styles/sidebar.css";
-@import "./styles/layout.css";
-@import "./styles/calendar.css";
-@import "./styles/dialogs.css";
-@import "./styles/responsive.css";
-@import "./styles/accessibility.css";
-@import "./styles/theme.css";
-@import "./styles/settings.css";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+button, input, select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+main {
+  min-width: 0;
+  flex: 1;
+}
+:root {
+  color-scheme: light;
+  --page: #f3f6f5;
+  --surface: #ffffff;
+  --text: #203b32;
+  --text-muted: #4b6259;
+  --border: #c9d5cf;
+  --grid-line: #d7e0db;
+  --control-border: #71887d;
+  --accent: #286b59;
+  --accent-hover: #1d5143;
+  --focus: #155e9b;
+  --green-bg: #e4f1e9;
+  --green-text: #254f3d;
+  --purple-bg: #ece9f8;
+  --purple-text: #4e416e;
+  --peach-bg: #faecdf;
+  --peach-text: #71462b;
+}
+body { color: var(--text); font-size: 16px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button { min-height: 44px; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111b18;
+  --surface: #1b2923;
+  --text: #edf5f0;
+  --text-muted: #bbcfc3;
+  --border: #435b4e;
+  --grid-line: #354a3e;
+  --control-border: #8ca99a;
+  --accent: #286b59;
+  --accent-hover: #337c68;
+  --focus: #8bc7ff;
+  --green-bg: #263f32;
+  --green-text: #d3efde;
+  --purple-bg: #383049;
+  --purple-text: #e7dcff;
+  --peach-bg: #493529;
+  --peach-text: #ffe4cd;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+  color-scheme: dark;
+  --page: #111b18;
+  --surface: #1b2923;
+  --text: #edf5f0;
+  --text-muted: #bbcfc3;
+  --border: #435b4e;
+  --grid-line: #354a3e;
+  --control-border: #8ca99a;
+  --accent: #286b59;
+  --accent-hover: #337c68;
+  --focus: #8bc7ff;
+  --green-bg: #263f32;
+  --green-text: #d3efde;
+  --purple-bg: #383049;
+  --purple-text: #e7dcff;
+  --peach-bg: #493529;
+  --peach-text: #ffe4cd;
+  }
+}

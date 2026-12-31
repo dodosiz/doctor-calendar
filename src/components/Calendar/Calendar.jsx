@@ -1,14 +1,15 @@
 import React from "react";
+import styles from "./Calendar.module.css";
 import { ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
-import { dateKey, formatTime, team, weekdays } from "../calendarData";
+import { dateKey, formatTime, team, weekdays } from "../../calendarData";
 
 export default function Calendar({ range, week, setWeek, filter, setFilter, dates, visible, setSelected }) {
   return (
-    <section className="calendar-card">
-      <div className="calendar-toolbar">
-        <div className="date-controls">
+    <section className={styles["calendar-card"]}>
+      <div className={styles["calendar-toolbar"]}>
+        <div className={styles["date-controls"]}>
           <h2>{range}</h2>
-          <div className="arrows">
+          <div className={styles.arrows}>
             <button
               onClick={() => setWeek(week - 1)}
               aria-label="Previous week"
@@ -22,12 +23,12 @@ export default function Calendar({ range, week, setWeek, filter, setFilter, date
               <ChevronRight />
             </button>
           </div>
-          <button className="today" onClick={() => setWeek(0)}>
+          <button className={styles.today} onClick={() => setWeek(0)}>
             Demo week
           </button>
         </div>
-        <div className="calendar-actions">
-          <label className="select-wrap">
+        <div className={styles["calendar-actions"]}>
+          <label className={styles["select-wrap"]}>
             <SlidersHorizontal size={15} />
             <select
               aria-label="Filter by professional"
@@ -43,13 +44,13 @@ export default function Calendar({ range, week, setWeek, filter, setFilter, date
           </label>
         </div>
       </div>
-      <div className="calendar-scroll">
-        <div className="calendar">
-          <div className="calendar-head">
-            <div className="timezone">GMT-4</div>
+      <div className={styles["calendar-scroll"]}>
+        <div className={styles.calendar}>
+          <div className={styles["calendar-head"]}>
+            <div className={styles.timezone}>GMT-4</div>
             {dates.map((d, i) => (
               <div
-                className={"day-head " + (i === 2 ? "current" : "")}
+                className={`${styles["day-head"]} ${i === 2 ? styles.current : ""}`}
                 key={i}
               >
                 <span>{weekdays[i]}</span>
@@ -57,34 +58,34 @@ export default function Calendar({ range, week, setWeek, filter, setFilter, date
               </div>
             ))}
           </div>
-          <div className="grid-body">
-            <div className="times">
+          <div className={styles["grid-body"]}>
+            <div className={styles.times}>
               {Array.from({ length: 9 }, (_, i) => (
                 <div key={i}>{formatTime(i + 8).replace(":00", "")}</div>
               ))}
             </div>
-            <div className="days-grid">
+            <div className={styles["days-grid"]}>
               {weekdays.map((day, i) => (
-                <div className="day-column" key={day}>
+                <div className={styles["day-column"]} key={day}>
                   {visible
                     .filter((a) => a.date === dateKey(dates[i]))
                     .map((a) => (
                       <button
                         key={a.id}
                         onClick={() => setSelected(a)}
-                        className={"appointment person-" + a.person}
+                        className={`${styles.appointment} ${styles["person-" + a.person] || ""}`}
                         style={{
                           top: `${(a.start - 8) * 112}px`,
                           height: `${a.duration * 112 - 5}px`,
                         }}
                       >
-                        <span className="appointment-time">
+                        <span className={styles["appointment-time"]}>
                           {formatTime(a.start)} –{" "}
                           {formatTime(a.start + a.duration)}
                         </span>
                         <strong>{a.name}</strong>
                         <span>{a.service}</span>
-                        <span className="appointment-person">
+                        <span className={styles["appointment-person"]}>
                           <i />
                           {team[a.person].name}
                         </span>
@@ -96,7 +97,7 @@ export default function Calendar({ range, week, setWeek, filter, setFilter, date
           </div>
         </div>
       </div>
-      <div className="calendar-footer">
+      <div className={styles["calendar-footer"]}>
         <span>
           <i /> Showing {visible.length} appointments
         </span>

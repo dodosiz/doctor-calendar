@@ -1,3 +1,11 @@
+.calendar-footer i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #94c5ad;
+  border-radius: 50%;
+  margin-right: 6px;
+}
 .calendar-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -13,9 +21,7 @@
   gap: 15px;
   padding: 18px 22px;
 }
-.date-controls,
-.calendar-actions,
-.arrows {
+.date-controls, .calendar-actions, .arrows {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -48,10 +54,7 @@
 .arrows svg {
   width: 15px;
 }
-.today,
-.select-wrap,
-.view-button,
-.secondary {
+.today, .select-wrap {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
@@ -73,11 +76,6 @@
   appearance: none;
   outline: 0;
   font-size: 13px;
-}
-.view-button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
 }
 .calendar-scroll {
   overflow: auto;
@@ -183,8 +181,7 @@
 .appointment:hover {
   filter: brightness(0.97);
 }
-.appointment > span,
-.appointment strong {
+.appointment > span, .appointment strong {
   flex-shrink: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -243,12 +240,39 @@
   color: var(--text-muted);
   font-size: 13px;
 }
-.footnote {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 20px;
+@media (max-width: 900px) {
+  .calendar-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .calendar-actions {
+    align-self: flex-end;
+  }
 }
-.footnote span {
-  color: var(--text-muted);
+@media (max-width: 650px) {
+  .calendar-toolbar {
+    padding: 15px;
+  }
+  .date-controls h2 {
+    font-size: 14px;
+    margin-right: 0;
+  }
+  .calendar-actions {
+    align-self: flex-start;
+  }
+  .calendar-footer span:last-child {
+    display: none;
+  }
 }
+.date-controls h2 { color: var(--text); }
+.appointment, .appointment strong { color: var(--green-text); }
+.person-1, .person-1 strong { color: var(--purple-text); }
+.person-2, .person-2 strong { color: var(--peach-text); }
+.appointment { padding: 8px; gap: 3px; }
+.appointment strong { font-size: 15px; line-height: 20px; }
+.appointment-time, .appointment-person { font-size: 13px; }
+.today, .select-wrap { min-height: 44px; }
+.arrows button { width: 44px; height: 44px; }
+.select-wrap, .today { height: 44px; border-color: var(--control-border); }
+.select-wrap select { min-height: 40px; font-size: 14px; }
+.calendar-toolbar, .date-controls { flex-wrap: wrap; }
