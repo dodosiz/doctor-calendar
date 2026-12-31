@@ -302,6 +302,7 @@ function App() {
             <label className="search">
               <Search size={16} />
               <input
+                aria-label="Search appointments"
                 placeholder="Search appointments"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -379,6 +380,7 @@ function App() {
                 <label className="select-wrap">
                   <SlidersHorizontal size={15} />
                   <select
+                    aria-label="Filter by professional"
                     value={filter}
                     onChange={(e) => setFilter(e.target.value)}
                   >
@@ -425,8 +427,8 @@ function App() {
                               onClick={() => setSelected(a)}
                               className={"appointment person-" + a.person}
                               style={{
-                                top: `${(a.start - 8) * 72}px`,
-                                height: `${a.duration * 72 - 5}px`,
+                                top: `${(a.start - 8) * 112}px`,
+                                height: `${a.duration * 112 - 5}px`,
                               }}
                             >
                               <span className="appointment-time">
