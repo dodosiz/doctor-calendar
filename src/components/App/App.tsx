@@ -6,6 +6,8 @@ import {
   dateKey,
   demoWeekStart,
   initial,
+  isFutureWorkingDay,
+  nextWorkingDay,
   team,
   weekdays,
   type Appointment,
@@ -45,7 +47,7 @@ export default function App() {
     name: "",
     service: "Initial consultation",
     person: "0",
-    day: "0",
+    date: dateKey(nextWorkingDay()),
     start: "9",
   });
   const start = new Date(demoWeekStart);
@@ -73,7 +75,6 @@ export default function App() {
       ...form,
       id: Date.now(),
       person: Number(form.person),
-      date: dateKey(dates[Number(form.day)]),
       start: Number(form.start),
       duration: 1,
       status: "Confirmed",
@@ -81,6 +82,11 @@ export default function App() {
     setAppointments([...appointments, a]);
     setModal(false);
     setForm({ ...form, name: "" });
+    const appointmentDate = new Date(`${form.date}T12:00:00`);
+    const monday = new Date(appointmentDate);
+    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+    const calendarDay = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    setWeek(Math.round((calendarDay(monday) - calendarDay(demoWeekStart)) / (7 * 24 * 60 * 60 * 1000)));
     setSelected(a);
   }
   return (
@@ -93,7 +99,12 @@ export default function App() {
               <h1>Weekly schedule</h1>
               <Overview weekAppointments={weekAppointments} />
             </div>
-            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label="New appointment" onClick={() => setModal(true)}>
+            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label="New appointment" onClick={() => {
+              if (!isFutureWorkingDay(form.date)) {
+                setForm({ ...form, date: dateKey(nextWorkingDay()) });
+              }
+              setModal(true);
+            }}>
               <Plus size={17} /> New <span>appointment</span>
             </button>
           </div>
@@ -117,14 +128,12 @@ export default function App() {
         setTheme={setTheme}
       />
       <AppointmentDetails selected={selected} setSelected={setSelected} />
-      <AppointmentForm
-        modal={modal}
+      {modal && <AppointmentForm
         setModal={setModal}
         form={form}
         setForm={setForm}
-        dates={dates}
         add={add}
-      />
+      />}
     </div>
   );
 }

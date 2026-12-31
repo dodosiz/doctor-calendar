@@ -1,3 +1,7 @@
+import {
+  useState,
+  type FormEvent,
+} from "react";
 import type {
   Dispatch,
   FormEventHandler,
@@ -5,37 +9,57 @@ import type {
 } from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
-import { Plus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import {
+  dateKey,
   formatTime,
+  isFutureWorkingDay,
+  nextWorkingDay,
   team,
+  weekdays,
   type AppointmentFormValues,
 } from "../../calendarData";
 
 type AppointmentFormProps = {
-  modal: boolean;
   setModal: Dispatch<SetStateAction<boolean>>;
   form: AppointmentFormValues;
   setForm: Dispatch<SetStateAction<AppointmentFormValues>>;
-  dates: Date[];
   add: FormEventHandler<HTMLFormElement>;
 };
 
 export default function AppointmentForm({
-  modal,
   setModal,
   form,
   setForm,
-  dates,
   add,
 }: AppointmentFormProps) {
+  const [month, setMonth] = useState(() => {
+    const selected = new Date(`${form.date}T12:00:00`);
+    return new Date(selected.getFullYear(), selected.getMonth(), 1);
+  });
+  const [dateError, setDateError] = useState("");
+  const firstDay = (month.getDay() + 6) % 7;
+  const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const firstAllowed = nextWorkingDay();
+  const canGoBack = month.getFullYear() > firstAllowed.getFullYear() ||
+    (month.getFullYear() === firstAllowed.getFullYear() && month.getMonth() > firstAllowed.getMonth());
+  const weeks = Math.ceil((firstDay + daysInMonth) / 7);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    if (!isFutureWorkingDay(form.date)) {
+      event.preventDefault();
+      setDateError("Choose a future weekday.");
+      return;
+    }
+    add(event);
+  }
+
   return (
-    modal && (
       <div className={styles.overlay} onClick={() => setModal(false)}>
         <form
           className={styles.dialog}
           onClick={(e) => e.stopPropagation()}
-          onSubmit={add}
+          onSubmit={submit}
         >
           <button
             type="button"
@@ -83,24 +107,46 @@ export default function AppointmentForm({
               ))}
             </select>
           </label>
+          <div className={styles["date-picker"]} role="group" aria-labelledby="appointment-day">
+            <div className={styles["date-picker-header"]}>
+              <span id="appointment-day">Day</span>
+              <div className={styles["month-controls"]}>
+                <button type="button" aria-label="Previous month" disabled={!canGoBack}
+                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
+                  <ChevronLeft size={18} />
+                </button>
+                <strong aria-live="polite">
+                  {month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+                </strong>
+                <button type="button" aria-label="Next month"
+                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            </div>
+            <div className={styles["date-grid"]}>
+              {weekdays.map((day) => <span className={styles["weekday"]} key={day}>{day}</span>)}
+              {Array.from({ length: weeks * 5 }, (_, index) => {
+                const day = Math.floor(index / 5) * 7 + index % 5 - firstDay + 1;
+                if (day < 1 || day > daysInMonth) return <span key={index} />;
+                const date = new Date(month.getFullYear(), month.getMonth(), day);
+                const value = dateKey(date);
+                return (
+                  <button type="button" key={index} disabled={!isFutureWorkingDay(value)}
+                    aria-label={date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                    aria-pressed={form.date === value}
+                    onClick={() => {
+                      setForm({ ...form, date: value });
+                      setDateError("");
+                    }}>
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
+            {dateError && <p className={styles["date-error"]} role="alert">{dateError}</p>}
+          </div>
           <div className={styles["form-row"]}>
-            <label>
-              Day
-              <select
-                value={form.day}
-                onChange={(e) => setForm({ ...form, day: e.target.value })}
-              >
-                {dates.map((d, i) => (
-                  <option value={i} key={i}>
-                    {d.toLocaleDateString("en-US", {
-                      weekday: "long",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </option>
-                ))}
-              </select>
-            </label>
             <label>
               Time
               <select
@@ -123,6 +169,5 @@ export default function AppointmentForm({
           </p>
         </form>
       </div>
-    )
   );
 }

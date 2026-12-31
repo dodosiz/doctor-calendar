@@ -65,6 +65,31 @@
 .form-row label:first-child {
   flex: 2;
 }
+.date-picker {
+  margin: 14px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.date-picker-header, .month-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.month-controls { gap: 4px; color: var(--text); }
+.date-picker button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+.date-picker button:disabled { color: var(--text-muted); opacity: 0.4; cursor: not-allowed; }
+.month-controls button { display: grid; place-items: center; min-width: 44px; }
+.date-grid { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.date-grid .weekday { padding: 8px 0; }
+.date-grid button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.date-grid button:not(:disabled):not([aria-pressed="true"]):hover { background: var(--green-bg); }
+.date-error { color: var(--text); margin: 8px 0 0; }
 @media (max-width: 480px) {
   .form-row {
     flex-direction: column;

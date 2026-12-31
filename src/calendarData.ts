@@ -25,7 +25,7 @@ export type AppointmentFormValues = {
   name: string;
   service: string;
   person: string;
-  day: string;
+  date: string;
   start: string;
 };
 
@@ -188,6 +188,24 @@ const seedAppointments: SeedAppointment[] = [
 ];
 export const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 export const dateKey = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+export function nextWorkingDay(): Date {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() + 1);
+  while (date.getDay() === 0 || date.getDay() === 6) {
+    date.setDate(date.getDate() + 1);
+  }
+  return date;
+}
+
+export function isFutureWorkingDay(value: string): boolean {
+  const date = new Date(`${value}T12:00:00`);
+  return !Number.isNaN(date.getTime()) &&
+    dateKey(date) === value &&
+    value >= dateKey(nextWorkingDay()) &&
+    date.getDay() !== 0 &&
+    date.getDay() !== 6;
+}
 const nextMonday = new Date();
 nextMonday.setHours(0, 0, 0, 0);
 nextMonday.setDate(nextMonday.getDate() + ((8 - nextMonday.getDay()) % 7));
