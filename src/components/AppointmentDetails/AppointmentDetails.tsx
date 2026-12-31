@@ -7,6 +7,7 @@ import {
   team,
   type Appointment,
 } from "../../calendarData";
+import { el } from "../../locales";
 
 type AppointmentDetailsProps = {
   selected: Appointment | null;
@@ -37,11 +38,11 @@ export default function AppointmentDetails({
           <button
             className={styles.close}
             onClick={() => setSelected(null)}
-            aria-label="Close"
+            aria-label={el.appointment.close}
           >
             <X />
           </button>
-          <div className={sharedStyles.eyebrow}>APPOINTMENT DETAILS</div>
+          <div className={sharedStyles.eyebrow}>{el.appointment.details}</div>
           <h2 id="appointment-name">{selected.name}</h2>
           <span className={styles.confirmed}>
             <Check size={14} /> {selected.status}
@@ -50,15 +51,15 @@ export default function AppointmentDetails({
             <p>
               <BriefcaseBusiness />{" "}
               <span>
-                <small>SERVICE</small>
+                <small>{el.appointment.service}</small>
                 {selected.service}
               </span>
             </p>
             <p>
               <CalendarDays />{" "}
               <span>
-                <small>DATE & TIME</small>
-                {new Date(`${selected.date}T12:00:00`).toLocaleDateString("en-US", {
+                <small>{el.appointment.dateAndTime}</small>
+                {new Date(`${selected.date}T12:00:00`).toLocaleDateString(el.code, {
                   weekday: "long",
                   month: "long",
                   day: "numeric",
@@ -70,14 +71,14 @@ export default function AppointmentDetails({
             <p>
               <Users />{" "}
               <span>
-                <small>PROFESSIONAL</small>
+                <small>{el.appointment.professional}</small>
                 {team[selected.person].name}
               </span>
             </p>
             <p>
               <MapPin />{" "}
               <span>
-                <small>LOCATION</small>Wellspace Clinic
+                <small>{el.appointment.location}</small>{el.appointment.clinic}
               </span>
             </p>
           </div>
@@ -85,7 +86,7 @@ export default function AppointmentDetails({
             className={`${sharedStyles.secondary} ${styles.full}`}
             onClick={() => setSelected(null)}
           >
-            Close details
+            {el.appointment.closeDetails}
           </button>
         </div>
       </dialog>

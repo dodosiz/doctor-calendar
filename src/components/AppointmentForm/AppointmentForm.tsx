@@ -10,6 +10,7 @@ import type {
 } from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
+import { el } from "../../locales";
 import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import {
   availableAppointmentTimes,
@@ -62,11 +63,11 @@ export default function AppointmentForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isFutureWorkingDay(form.date)) {
-      setDateError("Choose a future weekday.");
+      setDateError(el.form.chooseFutureWeekday);
       return;
     }
     if (!selectedTime) {
-      setDateError("Choose a day with an available time.");
+      setDateError(el.form.chooseAvailableDay);
       return;
     }
     add(Number(selectedTime));
@@ -90,39 +91,39 @@ export default function AppointmentForm({
             type="button"
             className={styles.close}
             onClick={() => setModal(false)}
-            aria-label="Close"
+            aria-label={el.appointment.close}
           >
             <X />
           </button>
-          <div className={sharedStyles.eyebrow}>MAKE SOME SPACE</div>
-          <h2 id="new-appointment-title">New appointment</h2>
+          <div className={sharedStyles.eyebrow}>{el.form.eyebrow}</div>
+          <h2 id="new-appointment-title">{el.form.title}</h2>
           <p className={styles["modal-sub"]}>
-            Add an appointment to your team's calendar.
+            {el.form.subtitle}
           </p>
           <label>
-            Client name
+            {el.form.clientName}
             <input
               required
               pattern=".*\S.*"
-              title="Enter a client name."
+              title={el.form.clientNameTitle}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="Enter client name"
+              placeholder={el.form.clientNamePlaceholder}
             />
           </label>
           <label>
-            Service
+            {el.form.service}
             <select
               value={form.service}
               onChange={(e) => setForm({ ...form, service: e.target.value })}
             >
-              <option>Initial consultation</option>
-              <option>Follow-up visit</option>
-              <option>Wellness consultation</option>
+              <option>{el.services.initial}</option>
+              <option>{el.services.followUp}</option>
+              <option>{el.services.wellness}</option>
             </select>
           </label>
           <label>
-            Professional
+            {el.form.professional}
             <select
               value={form.person}
               onChange={(e) => setForm({ ...form, person: e.target.value })}
@@ -136,16 +137,16 @@ export default function AppointmentForm({
           </label>
           <div className={styles["date-picker"]} role="group" aria-labelledby="appointment-day">
             <div className={styles["date-picker-header"]}>
-              <span id="appointment-day">Day</span>
+              <span id="appointment-day">{el.form.day}</span>
               <div className={styles["month-controls"]}>
-                <button type="button" aria-label="Previous month" disabled={!canGoBack}
+                <button type="button" aria-label={el.form.previousMonth} disabled={!canGoBack}
                   onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
                   <ChevronLeft size={18} />
                 </button>
                 <strong aria-live="polite">
-                  {month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+                  {month.toLocaleDateString(el.code, { month: "long", year: "numeric" })}
                 </strong>
-                <button type="button" aria-label="Next month"
+                <button type="button" aria-label={el.form.nextMonth}
                   onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
                   <ChevronRight size={18} />
                 </button>
@@ -160,11 +161,11 @@ export default function AppointmentForm({
                 const value = dateKey(date);
                 const isFuture = isFutureWorkingDay(value);
                 const isFullyBooked = isFuture && availableAppointmentTimes(appointments, value, person).length === 0;
-                const dateLabel = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+                const dateLabel = date.toLocaleDateString(el.code, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
                 return (
                   <button type="button" key={index} disabled={!isFuture || isFullyBooked}
-                    aria-label={isFullyBooked ? `${dateLabel}, no available times` : dateLabel}
-                    title={isFullyBooked ? "No available times" : undefined}
+                    aria-label={isFullyBooked ? `${dateLabel}, ${el.form.noAvailableTimes.toLocaleLowerCase(el.code)}` : dateLabel}
+                    title={isFullyBooked ? el.form.fullyBooked : undefined}
                     aria-pressed={form.date === value}
                     onClick={() => {
                       setForm({ ...form, date: value });
@@ -179,13 +180,13 @@ export default function AppointmentForm({
           </div>
           <div className={styles["form-row"]}>
             <label>
-              Time
+              {el.form.time}
               <select
                 value={selectedTime}
                 disabled={!selectedTime}
                 onChange={(e) => setForm({ ...form, start: e.target.value })}
               >
-                {!selectedTime && <option value="">No available times</option>}
+                {!selectedTime && <option value="">{el.form.noAvailableTimes}</option>}
                 {availableTimes.map((start) => (
                   <option value={start} key={start}>
                     {formatTime(start)}
@@ -194,12 +195,12 @@ export default function AppointmentForm({
               </select>
             </label>
           </div>
-          {!selectedTime && <p role="status">No times available for this professional on the selected day. Choose another day or professional.</p>}
+          {!selectedTime && <p role="status">{el.form.noTimesForDay}</p>}
           <button className={`${sharedStyles.primary} ${styles.full}`} type="submit" disabled={!selectedTime}>
-            <Plus size={17} /> Create appointment
+            <Plus size={17} /> {el.form.create}
           </button>
           <p className={styles["mock-note"]}>
-            Changes are temporary and reset when you refresh.
+            {el.form.temporaryChanges}
           </p>
         </form>
       </dialog>

@@ -4,6 +4,10 @@ This is a frontend-only demonstration with sample appointments. Changes are
 temporary and reset on refresh; only the appearance preference is saved in the
 browser. Do not enter real patient or other sensitive information.
 
+Greek interface text and sample appointments are centralized in
+`src/locales/el.ts`. To add another language, add a locale file and change the
+active export in `src/locales/index.ts`.
+
 Run locally with `npm ci` and `npm run dev`. Run `npm run build` to type-check
 and produce the static site in `dist`.
 

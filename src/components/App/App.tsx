@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./App.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
+import { el } from "../../locales";
 import {
   dateKey,
   demoWeekStart,
@@ -44,13 +45,13 @@ export default function App() {
   }, [theme]);
   const [appointments, setAppointments] = useState<Appointment[]>(initial),
     [selected, setSelected] = useState<Appointment | null>(null),
-    [filter, setFilter] = useState("All team members"),
+    [filter, setFilter] = useState<string>(el.calendar.allProfessionals),
     [week, setWeek] = useState(0),
     [modal, setModal] = useState(false),
     [search, setSearch] = useState("");
   const [form, setForm] = useState<AppointmentFormValues>({
     name: "",
-    service: "Initial consultation",
+    service: el.services.initial,
     person: "0",
     date: dateKey(nextWorkingDay()),
     start: "9",
@@ -63,13 +64,14 @@ export default function App() {
     return date;
   });
   const end = dates[4];
-  const endMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear() ? "" : `${end.toLocaleDateString("en-US", { month: "short" })} `;
-  const startYear = start.getFullYear() === end.getFullYear() ? "" : `, ${start.getFullYear()}`;
-  const range = `${start.toLocaleDateString("en-US", { month: "long" })} ${start.getDate()}${startYear} – ${endMonth}${end.getDate()}, ${end.getFullYear()}`;
+  const startLabel = start.toLocaleDateString(el.code, { day: "numeric", month: "long" });
+  const endLabel = end.toLocaleDateString(el.code, { day: "numeric", month: "long" });
+  const startYear = start.getFullYear() === end.getFullYear() ? "" : ` ${start.getFullYear()}`;
+  const range = `${startLabel}${startYear} – ${endLabel} ${end.getFullYear()}`;
   const weekAppointments = appointments.filter((a) => dates.some((date) => dateKey(date) === a.date));
   const visible = weekAppointments.filter(
     (a) =>
-      (filter === "All team members" || team[a.person].name === filter) &&
+      (filter === el.calendar.allProfessionals || team[a.person].name === filter) &&
       `${a.name} ${a.service} ${team[a.person].name}`
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -82,11 +84,11 @@ export default function App() {
       person: Number(form.person),
       start,
       duration: appointmentDuration,
-      status: "Confirmed",
+      status: el.appointment.confirmed,
     };
     setAppointments([...appointments, a]);
     setModal(false);
-    setFilter("All team members");
+    setFilter(el.calendar.allProfessionals);
     setSearch("");
     setForm({ ...form, name: "", start: String(start) });
     const appointmentDate = new Date(`${form.date}T12:00:00`);
@@ -103,17 +105,17 @@ export default function App() {
         <div className={styles.content}>
           <div className={styles.heading}>
             <div>
-              <h1>Weekly schedule</h1>
+              <h1>{el.schedule.title}</h1>
               <Overview weekAppointments={weekAppointments} />
-              <p className={styles["demo-note"]}>Demo only. Do not enter real patient information.</p>
+              <p className={styles["demo-note"]}>{el.schedule.demoNote}</p>
             </div>
-            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label="New appointment" onClick={() => {
+            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label={`${el.schedule.newAppointment} ${el.schedule.appointment}`} onClick={() => {
               if (!isFutureWorkingDay(form.date)) {
                 setForm({ ...form, date: dateKey(nextWorkingDay()) });
               }
               setModal(true);
             }}>
-              <Plus size={17} /> New <span>appointment</span>
+              <Plus size={17} /> {el.schedule.newAppointment} <span>{el.schedule.appointment}</span>
             </button>
           </div>
           <Calendar

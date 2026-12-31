@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import styles from "./Calendar.module.css";
+import { el } from "../../locales";
 import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import {
   dateKey,
@@ -51,27 +52,27 @@ export default function Calendar({
           <div className={styles.arrows}>
             <button
               onClick={() => setWeek(week - 1)}
-              aria-label="Previous week"
+              aria-label={el.calendar.previousWeek}
             >
               <ChevronLeft />
             </button>
             <button
               onClick={() => setWeek(week + 1)}
-              aria-label="Next week"
+              aria-label={el.calendar.nextWeek}
             >
               <ChevronRight />
             </button>
           </div>
           <button className={styles.today} onClick={() => setWeek(0)}>
-            Demo week
+            {el.calendar.demoWeek}
           </button>
         </div>
         <div className={styles["calendar-actions"]}>
           <label className={styles.search}>
             <Search size={16} aria-hidden="true" />
             <input
-              aria-label="Search appointments"
-              placeholder="Search appointments"
+              aria-label={el.calendar.searchLabel}
+              placeholder={el.calendar.searchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -79,11 +80,11 @@ export default function Calendar({
           <label className={styles["select-wrap"]}>
             <SlidersHorizontal size={16} aria-hidden="true" />
             <select
-              aria-label="Filter by team member"
+              aria-label={el.calendar.filterLabel}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             >
-              <option>All team members</option>
+              <option>{el.calendar.allProfessionals}</option>
               {team.map((t) => (
                 <option key={t.name}>{t.name}</option>
               ))}
@@ -109,7 +110,7 @@ export default function Calendar({
           <div className={styles["grid-body"]}>
             <div className={styles.times}>
               {Array.from({ length: 9 }, (_, i) => (
-                <div key={i}>{formatTime(i + 8).replace(":00", "")}</div>
+                <div key={i}>{formatTime(i + 8).replace(":00", "").replace(/^0/, "")}</div>
               ))}
             </div>
             <div className={styles["days-grid"]} style={{ gridTemplateColumns: dayColumns }}>
@@ -148,7 +149,7 @@ export default function Calendar({
       </div>
       <div className={styles["calendar-footer"]}>
         <span>
-          <i /> Showing {visible.length} appointment{visible.length === 1 ? "" : "s"}
+          <i /> {el.calendar.shownAppointments(visible.length)}
         </span>
       </div>
     </section>
