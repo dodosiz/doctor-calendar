@@ -126,7 +126,7 @@
   max-height: max(360px, calc(100dvh - 274px));
 }
 .calendar {
-  --hour: 84px;
+  --hour: 168px;
   --rail: 66px;
 }
 .calendar-head, .days-grid { display: grid; }

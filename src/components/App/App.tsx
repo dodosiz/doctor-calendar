@@ -7,9 +7,9 @@ import {
   dateKey,
   demoWeekStart,
   initial,
-  appointmentDuration,
   isFutureWorkingDay,
   nextWorkingDay,
+  serviceDurationMinutes,
   team,
   weekdays,
   type Appointment,
@@ -83,7 +83,7 @@ export default function App() {
       name: form.name.trim(),
       person: Number(form.person),
       start,
-      duration: appointmentDuration,
+      duration: serviceDurationMinutes(form.service) / 60,
       status: el.appointment.confirmed,
     };
     setAppointments([...appointments, a]);

@@ -18,6 +18,8 @@ import {
   formatTime,
   isFutureWorkingDay,
   nextWorkingDay,
+  serviceDurationMinutes,
+  services,
   team,
   weekdays,
   type Appointment,
@@ -55,7 +57,8 @@ export default function AppointmentForm({
     (month.getFullYear() === firstAllowed.getFullYear() && month.getMonth() > firstAllowed.getMonth());
   const weeks = Math.ceil((firstDay + daysInMonth) / 7);
   const person = Number(form.person);
-  const availableTimes = availableAppointmentTimes(appointments, form.date, person);
+  const durationMinutes = serviceDurationMinutes(form.service);
+  const availableTimes = availableAppointmentTimes(appointments, form.date, person, durationMinutes);
   const selectedTime = availableTimes.includes(Number(form.start))
     ? form.start
     : availableTimes[0]?.toString() ?? "";
@@ -117,9 +120,11 @@ export default function AppointmentForm({
               value={form.service}
               onChange={(e) => setForm({ ...form, service: e.target.value })}
             >
-              <option>{el.services.initial}</option>
-              <option>{el.services.followUp}</option>
-              <option>{el.services.wellness}</option>
+              {services.map((service) => (
+                <option key={service.name} value={service.name}>
+                  {service.name} ({el.appointment.minutes(service.durationMinutes)})
+                </option>
+              ))}
             </select>
           </label>
           <label>
@@ -160,7 +165,7 @@ export default function AppointmentForm({
                 const date = new Date(month.getFullYear(), month.getMonth(), day);
                 const value = dateKey(date);
                 const isFuture = isFutureWorkingDay(value);
-                const isFullyBooked = isFuture && availableAppointmentTimes(appointments, value, person).length === 0;
+                const isFullyBooked = isFuture && availableAppointmentTimes(appointments, value, person, durationMinutes).length === 0;
                 const dateLabel = date.toLocaleDateString(el.code, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
                 return (
                   <button type="button" key={index} disabled={!isFuture || isFullyBooked}

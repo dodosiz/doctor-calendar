@@ -27,19 +27,31 @@ export type AppointmentFormValues = {
   start: string;
 };
 
-export const appointmentDuration = 1;
+export const services = [
+  { name: el.services.initial, durationMinutes: 90 },
+  { name: el.services.followUp, durationMinutes: 30 },
+  { name: el.services.wellness, durationMinutes: 60 },
+];
+
+export function serviceDurationMinutes(name: string): number {
+  const service = services.find((item) => item.name === name);
+  if (!service) throw new Error(`Unknown appointment service: ${name}`);
+  return service.durationMinutes;
+}
 
 export function availableAppointmentTimes(
   appointments: Appointment[],
   date: string,
   person: number,
+  durationMinutes: number,
 ): number[] {
   const bookings = appointments.filter((appointment) =>
     appointment.date === date && appointment.person === person,
   );
   return Array.from({ length: 16 }, (_, i) => 8 + i / 2).filter((start) =>
+    start + durationMinutes / 60 <= 16.5 &&
     bookings.every((appointment) =>
-      start + appointmentDuration <= appointment.start ||
+      start + durationMinutes / 60 <= appointment.start ||
       start >= appointment.start + appointment.duration,
     ),
   );
@@ -72,7 +84,10 @@ nextMonday.setDate(nextMonday.getDate() + ((8 - nextMonday.getDay()) % 7));
 export const demoWeekStart = nextMonday;
 export const initial: Appointment[] = el.demoAppointments.map(({ day, ...appointment }) => ({
   ...appointment,
+  duration: serviceDurationMinutes(appointment.service) / 60,
   date: dateKey(new Date(demoWeekStart.getFullYear(), demoWeekStart.getMonth(), demoWeekStart.getDate() + day)),
 }));
-export const formatTime = (n: number): string =>
-  `${String(Math.floor(n)).padStart(2, "0")}:${n % 1 ? "30" : "00"}`;
+export const formatTime = (n: number): string => {
+  const minutes = Math.round(n * 60);
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+};

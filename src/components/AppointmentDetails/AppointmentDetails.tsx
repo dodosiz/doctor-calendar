@@ -52,7 +52,7 @@ export default function AppointmentDetails({
               <BriefcaseBusiness />{" "}
               <span>
                 <small>{el.appointment.service}</small>
-                {selected.service}
+                {selected.service} ({el.appointment.minutes(selected.duration * 60)})
               </span>
             </p>
             <p>
