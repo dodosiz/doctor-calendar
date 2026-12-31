@@ -1,9 +1,35 @@
-import React from "react";
+import type { Dispatch, SetStateAction } from "react";
 import styles from "./Calendar.module.css";
 import { ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
-import { dateKey, formatTime, team, weekdays } from "../../calendarData";
+import {
+  dateKey,
+  formatTime,
+  team,
+  weekdays,
+  type Appointment,
+} from "../../calendarData";
 
-export default function Calendar({ range, week, setWeek, filter, setFilter, dates, visible, setSelected }) {
+type CalendarProps = {
+  range: string;
+  week: number;
+  setWeek: Dispatch<SetStateAction<number>>;
+  filter: string;
+  setFilter: Dispatch<SetStateAction<string>>;
+  dates: Date[];
+  visible: Appointment[];
+  setSelected: Dispatch<SetStateAction<Appointment | null>>;
+};
+
+export default function Calendar({
+  range,
+  week,
+  setWeek,
+  filter,
+  setFilter,
+  dates,
+  visible,
+  setSelected,
+}: CalendarProps) {
   return (
     <section className={styles["calendar-card"]}>
       <div className={styles["calendar-toolbar"]}>

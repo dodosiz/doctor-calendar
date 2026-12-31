@@ -1,8 +1,16 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./App.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
-import { dateKey, initial, team, weekdays } from "../../calendarData";
+import {
+  dateKey,
+  initial,
+  team,
+  weekdays,
+  type Appointment,
+  type AppointmentFormValues,
+  type Theme,
+} from "../../calendarData";
 import Topbar from "../Topbar/Topbar";
 import Overview from "../Overview/Overview";
 import Calendar from "../Calendar/Calendar";
@@ -11,11 +19,13 @@ import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 export default function App() {
-  const settingsDialog = useRef(null);
-  const [theme, setTheme] = useState(() => {
+  const settingsDialog = useRef<HTMLDialogElement>(null);
+  const [theme, setTheme] = useState<Theme>(() => {
     try {
       const saved = localStorage.getItem("daywell-theme");
-      return ["light", "dark", "auto"].includes(saved) ? saved : "auto";
+      return saved === "light" || saved === "dark" || saved === "auto"
+        ? saved
+        : "auto";
     } catch {
       return "auto";
     }
@@ -24,13 +34,13 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("daywell-theme", theme);
   }, [theme]);
-  const [appointments, setAppointments] = useState(initial),
-    [selected, setSelected] = useState(null),
+  const [appointments, setAppointments] = useState<Appointment[]>(initial),
+    [selected, setSelected] = useState<Appointment | null>(null),
     [filter, setFilter] = useState("All team members"),
     [week, setWeek] = useState(0),
     [modal, setModal] = useState(false),
     [search, setSearch] = useState("");
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<AppointmentFormValues>({
     name: "",
     service: "Initial consultation",
     person: "0",
@@ -51,7 +61,7 @@ export default function App() {
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
-  function add(e) {
+  function add(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const a = {
       ...form,
@@ -70,7 +80,11 @@ export default function App() {
   return (
     <div className={styles.app}>
       <main>
-        <Topbar settingsDialog={settingsDialog} search={search} setSearch={setSearch} />
+        <Topbar
+          settingsDialog={settingsDialog}
+          search={search}
+          setSearch={setSearch}
+        />
         <div className={styles.content}>
           <div className={styles.heading}>
             <div>

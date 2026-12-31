@@ -1,10 +1,22 @@
-import React from "react";
+import type { Dispatch, SetStateAction } from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { BriefcaseBusiness, CalendarDays, Check, MapPin, Users, X } from "lucide-react";
-import { formatTime, team } from "../../calendarData";
+import {
+  formatTime,
+  team,
+  type Appointment,
+} from "../../calendarData";
 
-export default function AppointmentDetails({ selected, setSelected }) {
+type AppointmentDetailsProps = {
+  selected: Appointment | null;
+  setSelected: Dispatch<SetStateAction<Appointment | null>>;
+};
+
+export default function AppointmentDetails({
+  selected,
+  setSelected,
+}: AppointmentDetailsProps) {
   return (
     selected && (
       <div className={styles.overlay} onClick={() => setSelected(null)}>

@@ -1,10 +1,34 @@
-import React from "react";
+import type {
+  Dispatch,
+  FormEventHandler,
+  SetStateAction,
+} from "react";
 import styles from "../../styles/Dialog.module.css";
 import sharedStyles from "../../styles/shared.module.css";
 import { Plus, X } from "lucide-react";
-import { formatTime, team } from "../../calendarData";
+import {
+  formatTime,
+  team,
+  type AppointmentFormValues,
+} from "../../calendarData";
 
-export default function AppointmentForm({ modal, setModal, form, setForm, dates, add }) {
+type AppointmentFormProps = {
+  modal: boolean;
+  setModal: Dispatch<SetStateAction<boolean>>;
+  form: AppointmentFormValues;
+  setForm: Dispatch<SetStateAction<AppointmentFormValues>>;
+  dates: Date[];
+  add: FormEventHandler<HTMLFormElement>;
+};
+
+export default function AppointmentForm({
+  modal,
+  setModal,
+  form,
+  setForm,
+  dates,
+  add,
+}: AppointmentFormProps) {
   return (
     modal && (
       <div className={styles.overlay} onClick={() => setModal(false)}>

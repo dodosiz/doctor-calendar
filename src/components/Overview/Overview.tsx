@@ -1,8 +1,12 @@
-import React from "react";
+import type { Appointment } from "../../calendarData";
 import styles from "./Overview.module.css";
 import { CalendarDays, Users } from "lucide-react";
 
-export default function Overview({ weekAppointments }) {
+type OverviewProps = {
+  weekAppointments: Appointment[];
+};
+
+export default function Overview({ weekAppointments }: OverviewProps) {
   return (
     <div className={styles.overview}>
       <div>

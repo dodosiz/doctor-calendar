@@ -1,9 +1,40 @@
-export const team = [
+export type Theme = "light" | "dark" | "auto";
+
+export type TeamMember = {
+  name: string;
+  initials: string;
+  color: string;
+};
+
+type SeedAppointment = {
+  id: number;
+  day: number;
+  start: number;
+  duration: number;
+  name: string;
+  service: string;
+  person: number;
+  status: string;
+};
+
+export type Appointment = Omit<SeedAppointment, "day"> & {
+  date: string;
+};
+
+export type AppointmentFormValues = {
+  name: string;
+  service: string;
+  person: string;
+  day: string;
+  start: string;
+};
+
+export const team: TeamMember[] = [
   { name: "Dr. Sarah Chen", initials: "SC", color: "#d9e8e4" },
   { name: "Dr. James Wilson", initials: "JW", color: "#e7e4f1" },
   { name: "Maya Patel", initials: "MP", color: "#f3e7dd" },
 ];
-const seedAppointments = [
+const seedAppointments: SeedAppointment[] = [
   {
     id: 1,
     day: 0,
@@ -156,10 +187,10 @@ const seedAppointments = [
   },
 ];
 export const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-export const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-export const initial = seedAppointments.map(({ day, ...appointment }) => ({
+export const dateKey = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+export const initial: Appointment[] = seedAppointments.map(({ day, ...appointment }) => ({
   ...appointment,
   date: dateKey(new Date(2026, 5, 8 + day)),
 }));
-export const formatTime = (n) =>
+export const formatTime = (n: number): string =>
   `${Math.floor(n) % 12 || 12}:${n % 1 ? "30" : "00"} ${n < 12 ? "AM" : "PM"}`;
