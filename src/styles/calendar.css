@@ -1,0 +1,254 @@
+.calendar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #25473906;
+}
+.calendar-toolbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 22px;
+}
+.date-controls,
+.calendar-actions,
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date-controls h2 {
+  font:
+    700 16px Manrope,
+    sans-serif;
+  letter-spacing: -0.4px;
+  margin: 0 12px 0 0;
+}
+.arrows {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.arrows button {
+  width: 29px;
+  height: 29px;
+  border: 0;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+.arrows button + button {
+  border-left: 1px solid var(--border);
+}
+.arrows svg {
+  width: 15px;
+}
+.today,
+.select-wrap,
+.view-button,
+.secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 6px;
+  height: 31px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.select-wrap select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+  outline: 0;
+  font-size: 13px;
+}
+.view-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.calendar-scroll {
+  overflow: auto;
+}
+.calendar {
+  min-width: 1120px;
+}
+.calendar-head {
+  display: grid;
+  grid-template-columns: 66px repeat(5, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.timezone {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 23px;
+}
+.day-head {
+  text-align: center;
+  padding: 13px 0 11px;
+  border-left: 1px solid var(--grid-line);
+}
+.day-head span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.day-head strong {
+  display: inline-grid;
+  place-items: center;
+  font: 700 14px Manrope;
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+}
+.day-head.current strong {
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+}
+.day-head.current span {
+  color: var(--text-muted);
+}
+.grid-body {
+  display: flex;
+  height: 1008px;
+}
+.times {
+  width: 66px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.times div {
+  height: 112px;
+  transform: translateY(-6px);
+}
+.times div:first-child {
+  transform: translateY(7px);
+}
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 111px,
+    var(--grid-line) 111px,
+    var(--grid-line) 112px
+  );
+}
+.day-column {
+  position: relative;
+  border-left: 1px solid var(--grid-line);
+}
+.appointment {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  width: calc(100% - 10px);
+  border: 0;
+  border-left: 3px solid #79ad9d;
+  border-radius: 4px;
+  background: var(--green-bg);
+  text-align: left;
+  padding: 4px 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.appointment:hover {
+  filter: brightness(0.97);
+}
+.appointment > span,
+.appointment strong {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appointment strong {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.appointment-time {
+  font-size: 13px;
+  font-weight: 600;
+}
+.appointment-person {
+  margin-top: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.appointment-person i {
+  display: inline-block;
+  background: #8eb6a6;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.person-1 {
+  background: var(--purple-bg);
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+.person-1 strong {
+  color: var(--text-muted);
+}
+.person-1 .appointment-person i {
+  background: #aaa4ce;
+}
+.person-2 {
+  background: var(--peach-bg);
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+.person-2 strong {
+  color: var(--text-muted);
+}
+.person-2 .appointment-person i {
+  background: #d6ad94;
+}
+.calendar-footer {
+  border-top: 1px solid var(--border);
+  padding: 14px 21px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.footnote {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px;
+}
+.footnote span {
+  color: var(--text-muted);
+}

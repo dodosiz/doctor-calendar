@@ -1,0 +1,53 @@
+/* Shared readable colors and comfortably sized controls. */
+:root {
+  color-scheme: light;
+  --page: #f3f6f5;
+  --surface: #ffffff;
+  --text: #203b32;
+  --text-muted: #4b6259;
+  --border: #c9d5cf;
+  --grid-line: #d7e0db;
+  --control-border: #71887d;
+  --accent: #286b59;
+  --accent-hover: #1d5143;
+  --focus: #155e9b;
+  --green-bg: #e4f1e9;
+  --green-text: #254f3d;
+  --purple-bg: #ece9f8;
+  --purple-text: #4e416e;
+  --peach-bg: #faecdf;
+  --peach-text: #71462b;
+}
+body { color: var(--text); font-size: 16px; }
+.heading h1, .dialog h2, .date-controls h2, .brand { color: var(--text); }
+.primary, .brand-icon { color: #fff; }
+.appointment, .appointment strong { color: var(--green-text); }
+.person-1, .person-1 strong { color: var(--purple-text); }
+.person-2, .person-2 strong { color: var(--peach-text); }
+.appointment { padding: 8px; gap: 3px; }
+.appointment strong { font-size: 15px; line-height: 20px; }
+.appointment-time, .appointment-person { font-size: 13px; }
+.confirmed { color: var(--green-text); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button, .today, .select-wrap, .view-button, .secondary { min-height: 44px; }
+.arrows button { width: 44px; height: 44px; }
+.select-wrap, .today, .view-button, .secondary { height: 44px; border-color: var(--control-border); }
+.search { height: 44px; width: 260px; border-color: var(--control-border); }
+.search input { font-size: 14px; color: var(--text); }
+.search input::placeholder { color: var(--text-muted); }
+.select-wrap select { min-height: 40px; font-size: 14px; }
+.dialog input, .dialog select { height: 44px; font-size: 16px; }
+.dialog { max-height: calc(100dvh - 40px); overflow-y: auto; }
+.close { min-width: 44px; top: 12px; right: 12px; }
+.calendar-toolbar, .date-controls { flex-wrap: wrap; }
+.overview { height: auto; min-height: 88px; padding-block: 16px; }
+@media (max-width: 650px) {
+  .topbar { height: auto; min-height: 80px; flex-wrap: wrap; padding: 12px 15px; gap: 12px; }
+  .top-actions { width: 100%; }
+  .search { width: 100%; border: 1px solid var(--control-border); padding: 0 10px; }
+  .search input { display: block; }
+  .heading, .overview { flex-wrap: wrap; }
+  .heading .primary { min-height: 44px; }
+  .overview strong { font-size: 14px; }
+}
+
