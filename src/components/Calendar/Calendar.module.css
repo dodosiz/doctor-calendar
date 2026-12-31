@@ -181,6 +181,11 @@
 .appointment:hover {
   filter: brightness(0.97);
 }
+.appointment:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+  z-index: 1;
+}
 .appointment > span, .appointment strong {
   flex-shrink: 0;
   white-space: nowrap;

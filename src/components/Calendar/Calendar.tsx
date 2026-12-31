@@ -8,6 +8,7 @@ import {
   weekdays,
   type Appointment,
 } from "../../calendarData";
+import { layoutAppointments } from "./layout";
 
 type CalendarProps = {
   range: string;
@@ -30,6 +31,14 @@ export default function Calendar({
   visible,
   setSelected,
 }: CalendarProps) {
+  const days = dates.map((date) =>
+    layoutAppointments(visible.filter((appointment) => appointment.date === dateKey(date))),
+  );
+  const dayWidths = days.map((appointments) =>
+    Math.max(210, ...appointments.map(({ columns }) => columns * 160)),
+  );
+  const dayColumns = dayWidths.map((width) => `minmax(${width}px, 1fr)`).join(" ");
+
   return (
     <section className={styles["calendar-card"]}>
       <div className={styles["calendar-toolbar"]}>
@@ -71,8 +80,8 @@ export default function Calendar({
         </div>
       </div>
       <div className={styles["calendar-scroll"]}>
-        <div className={styles.calendar}>
-          <div className={styles["calendar-head"]}>
+        <div className={styles.calendar} style={{ minWidth: `${66 + dayWidths.reduce((sum, width) => sum + width, 0)}px` }}>
+          <div className={styles["calendar-head"]} style={{ gridTemplateColumns: `66px ${dayColumns}` }}>
             <div className={styles.timezone}>GMT-4</div>
             {dates.map((d, i) => (
               <div
@@ -90,19 +99,20 @@ export default function Calendar({
                 <div key={i}>{formatTime(i + 8).replace(":00", "")}</div>
               ))}
             </div>
-            <div className={styles["days-grid"]}>
+            <div className={styles["days-grid"]} style={{ gridTemplateColumns: dayColumns }}>
               {weekdays.map((day, i) => (
                 <div className={styles["day-column"]} key={day}>
-                  {visible
-                    .filter((a) => a.date === dateKey(dates[i]))
-                    .map((a) => (
+                  {days[i].map(({ appointment: a, column, columns }) => (
                       <button
                         key={a.id}
                         onClick={() => setSelected(a)}
                         className={`${styles.appointment} ${styles["person-" + a.person] || ""}`}
+                        title={`${a.name} · ${a.service} · ${team[a.person].name} · ${formatTime(a.start)} – ${formatTime(a.start + a.duration)}`}
                         style={{
                           top: `${(a.start - 8) * 112}px`,
                           height: `${a.duration * 112 - 5}px`,
+                          left: `calc(5px + (100% - 10px) * ${column} / ${columns})`,
+                          width: `calc((100% - 10px) / ${columns} - ${columns > 1 ? 4 : 0}px)`,
                         }}
                       >
                         <span className={styles["appointment-time"]}>
