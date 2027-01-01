@@ -48,6 +48,7 @@ export const el = {
     service: "Υπηρεσία",
     professional: "Επαγγελματίας",
     day: "Ημέρα",
+    dayPrompt: "Επιλέξτε ημέρα",
     previousMonth: "Προηγούμενος μήνας",
     nextMonth: "Επόμενος μήνας",
     noAvailableTimes: "Δεν υπάρχουν διαθέσιμες ώρες",

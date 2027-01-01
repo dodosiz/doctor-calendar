@@ -58,10 +58,18 @@ export default function AppointmentForm({
   const weeks = Math.ceil((firstDay + daysInMonth) / 7);
   const person = Number(form.person);
   const durationMinutes = serviceDurationMinutes(form.service);
-  const availableTimes = availableAppointmentTimes(appointments, form.date, person, durationMinutes);
+  const availableTimes = form.date
+    ? availableAppointmentTimes(appointments, form.date, person, durationMinutes)
+    : [];
   const selectedTime = availableTimes.includes(Number(form.start))
     ? form.start
     : availableTimes[0]?.toString() ?? "";
+
+  function changeMonth(offset: number) {
+    setMonth(new Date(month.getFullYear(), month.getMonth() + offset, 1));
+    setForm({ ...form, date: "" });
+    setDateError("");
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,14 +153,14 @@ export default function AppointmentForm({
               <span id="appointment-day">{el.form.day}</span>
               <div className={styles["month-controls"]}>
                 <button type="button" aria-label={el.form.previousMonth} disabled={!canGoBack}
-                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
+                  onClick={() => changeMonth(-1)}>
                   <ChevronLeft size={18} />
                 </button>
                 <strong aria-live="polite">
                   {month.toLocaleDateString(el.code, { month: "long", year: "numeric" })}
                 </strong>
                 <button type="button" aria-label={el.form.nextMonth}
-                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
+                  onClick={() => changeMonth(1)}>
                   <ChevronRight size={18} />
                 </button>
               </div>
@@ -191,7 +199,7 @@ export default function AppointmentForm({
                 disabled={!selectedTime}
                 onChange={(e) => setForm({ ...form, start: e.target.value })}
               >
-                {!selectedTime && <option value="">{el.form.noAvailableTimes}</option>}
+                {!selectedTime && <option value="">{form.date ? el.form.noAvailableTimes : el.form.dayPrompt}</option>}
                 {availableTimes.map((start) => (
                   <option value={start} key={start}>
                     {formatTime(start)}
@@ -200,7 +208,7 @@ export default function AppointmentForm({
               </select>
             </label>
           </div>
-          {!selectedTime && <p role="status">{el.form.noTimesForDay}</p>}
+          {!selectedTime && <p role="status">{form.date ? el.form.noTimesForDay : el.form.chooseAvailableDay}</p>}
           <button className={`${sharedStyles.primary} ${styles.full}`} type="submit" disabled={!selectedTime}>
             <Plus size={17} /> {el.form.create}
           </button>

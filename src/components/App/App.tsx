@@ -4,6 +4,7 @@ import sharedStyles from "../../styles/shared.module.css";
 import { Plus } from "lucide-react";
 import { el } from "../../locales";
 import {
+  availableAppointmentTimes,
   dateKey,
   demoWeekStart,
   initial,
@@ -22,6 +23,11 @@ import Calendar from "../Calendar/Calendar";
 import SettingsDialog from "../SettingsDialog/SettingsDialog";
 import AppointmentDetails from "../AppointmentDetails/AppointmentDetails";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
+
+function normalizeSearch(value: string) {
+  return value.trim().toLocaleLowerCase(el.code).normalize("NFD")
+    .replace(/\p{M}/gu, "").replace(/ς/g, "σ");
+}
 
 export default function App() {
   const settingsDialog = useRef<HTMLDialogElement>(null);
@@ -69,13 +75,25 @@ export default function App() {
   const startYear = start.getFullYear() === end.getFullYear() ? "" : ` ${start.getFullYear()}`;
   const range = `${startLabel}${startYear} – ${endLabel} ${end.getFullYear()}`;
   const weekAppointments = appointments.filter((a) => dates.some((date) => dateKey(date) === a.date));
+  const query = normalizeSearch(search);
   const visible = weekAppointments.filter(
     (a) =>
       (filter === el.calendar.allProfessionals || team[a.person].name === filter) &&
-      `${a.name} ${a.service} ${team[a.person].name}`
-        .toLowerCase()
-        .includes(search.toLowerCase()),
+      normalizeSearch(`${a.name} ${a.service} ${team[a.person].name}`).includes(query),
   );
+  function openAppointmentForm() {
+    const person = filter === el.calendar.allProfessionals
+      ? form.person
+      : String(team.findIndex((member) => member.name === filter));
+    const duration = serviceDurationMinutes(form.service);
+    const days = dates.map(dateKey).filter(isFutureWorkingDay);
+    const availableDay = days.find((day) =>
+      availableAppointmentTimes(appointments, day, Number(person), duration).length > 0,
+    );
+    setForm({ ...form, person, date: availableDay ?? days[0] ?? dateKey(nextWorkingDay()) });
+    setModal(true);
+  }
+
   function add(start: number) {
     const a = {
       ...form,
@@ -88,7 +106,6 @@ export default function App() {
     };
     setAppointments([...appointments, a]);
     setModal(false);
-    setFilter(el.calendar.allProfessionals);
     setSearch("");
     setForm({ ...form, name: "", start: String(start) });
     const appointmentDate = new Date(`${form.date}T12:00:00`);
@@ -109,12 +126,7 @@ export default function App() {
               <Overview weekAppointments={weekAppointments} />
               <p className={styles["demo-note"]}>{el.schedule.demoNote}</p>
             </div>
-            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label={`${el.schedule.newAppointment} ${el.schedule.appointment}`} onClick={() => {
-              if (!isFutureWorkingDay(form.date)) {
-                setForm({ ...form, date: dateKey(nextWorkingDay()) });
-              }
-              setModal(true);
-            }}>
+            <button className={`${sharedStyles.primary} ${styles["heading-button"]}`} aria-label={`${el.schedule.newAppointment} ${el.schedule.appointment}`} onClick={openAppointmentForm}>
               <Plus size={17} /> {el.schedule.newAppointment} <span>{el.schedule.appointment}</span>
             </button>
           </div>
